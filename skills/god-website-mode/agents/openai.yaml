@@ -1,5 +1,5 @@
 interface:
-  display_name: "God Website Mode"
+  display_name: "God Website Mod"
   short_description: "Sites originais com o catálogo GWM, três agentes e verificação renderizada"
   icon_small: "./assets/icon-small.png"
   icon_large: "./assets/icon-large.png"

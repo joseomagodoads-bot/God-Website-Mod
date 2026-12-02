@@ -1,10 +1,11 @@
 {
   "name": "god-website-mode",
-  "displayName": "God Website Mode",
+  "displayName": "God Website Mod",
   "version": "1.0.0",
   "description": "Criação original de websites com o catálogo paramétrico God Website Mod (568 parâmetros mestres + 75 complementares): um orquestrador e três agentes (diretor criativo, construtor e revisor), contrato de decisões versionado e verificação no resultado renderizado.",
   "author": {
-    "name": "Osenhorjosé"
+    "name": "José Kawan",
+    "url": "https://github.com/joseomagodoads-bot"
   },
   "homepage": "https://github.com/joseomagodoads-bot/God-Website-Mod",
   "repository": "https://github.com/joseomagodoads-bot/God-Website-Mod",
@@ -15,6 +16,10 @@
     "web-design",
     "frontend",
     "agents",
+    "claude-code",
+    "codex",
+    "agent-skills",
+    "website-builder",
     "god-website-mod"
   ],
   "agents": [

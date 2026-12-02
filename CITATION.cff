@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Para referenciar o God Website Mod, use os dados abaixo. / Please use these details to cite God Website Mod."
+type: software
+title: "God Website Mod"
+authors:
+  - given-names: "José"
+    family-names: "Kawan"
+repository-code: "https://github.com/joseomagodoads-bot/God-Website-Mod"
+url: "https://github.com/joseomagodoads-bot/God-Website-Mod"
+abstract: "Skill para criar e auditar websites com Claude Code e Codex, três agentes especializados, 643 parâmetros e verificação no navegador."
+keywords:
+  - agent-skills
+  - claude-code
+  - codex
+  - website-builder
+  - web-design
+  - landing-page
+license: MIT

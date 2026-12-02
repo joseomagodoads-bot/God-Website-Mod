@@ -1,0 +1,2811 @@
+{
+  "title": "GOD WEBSITE MOD: parâmetros complementares de engenharia reversa",
+  "edition": "Expansão 01",
+  "version": "1.0",
+  "language": "pt-BR",
+  "date": "2026-11-30",
+  "entry_type": "parameter_catalog",
+  "base_catalog": {
+    "title": "GOD_WEBSITE_MOD_PARAMETROS_MESTRES(1).md",
+    "version": "1.0",
+    "parameter_count": 568,
+    "sha256": "bb27e630efbe7076f82d8f579f7b76952344b8ed3c8ffdd13c93c82b8167b51f"
+  },
+  "parameter_count": 75,
+  "combined_catalog_count": 643,
+  "scope": "Engenharia reversa da interface pública e de estados específicos em cinco sites. Definições propostas para projetos futuros; não são instâncias já implementadas.",
+  "runtime_contract": "Instanciar cada definição no contrato comum da base, com decision_id, applies, value, status, dependências, revision e evidence do projeto. A inspeção da referência não verifica a implementação futura.",
+  "observation_environment": {
+    "date": "2026-11-30",
+    "timezone": "America/Sao_Paulo",
+    "viewport_css_px": {
+      "width": 1363,
+      "height": 936
+    },
+    "responsive_validation": "desktop_only"
+  },
+  "limitations": [
+    "Mobile, reduced motion, teclado completo, screen reader e desempenho não validados nas referências.",
+    "Nenhum formulário enviado, reserva criada ou mensagem enviada.",
+    "Sem acesso ao código privado, backend, analytics ou taxas de conversão.",
+    "Os testes de aceitação definem verificações para o novo projeto; não atestam conformidade integral dos sites observados."
+  ],
+  "groups": [
+    {
+      "code": "OBS",
+      "name": "Observação e medição",
+      "owner": "Analista da referência + revisor",
+      "base_domains": [
+        "ORQ",
+        "VAL"
+      ]
+    },
+    {
+      "code": "GEO",
+      "name": "Geometria, tipografia e metáfora visual",
+      "owner": "Diretor de arte + tipografia + componentes",
+      "base_domains": [
+        "ART",
+        "COM",
+        "TIP",
+        "SUP",
+        "CMP"
+      ]
+    },
+    {
+      "code": "RAIL",
+      "name": "Trilhos contínuos",
+      "owner": "Interação + engenharia + composição",
+      "base_domains": [
+        "MOT",
+        "RSP",
+        "SUP",
+        "CMP"
+      ]
+    },
+    {
+      "code": "MEDIA",
+      "name": "Vídeo e mídia incorporada",
+      "owner": "Mídia + engenharia + interação",
+      "base_domains": [
+        "MID",
+        "MOT",
+        "ENG"
+      ]
+    },
+    {
+      "code": "WORK",
+      "name": "Portfólio, prova e exploração",
+      "owner": "Conteúdo + componentes + interação",
+      "base_domains": [
+        "CMP",
+        "CPY",
+        "COM",
+        "ENG"
+      ]
+    },
+    {
+      "code": "NAV",
+      "name": "Painéis, transições e navegação",
+      "owner": "Engenharia + interação",
+      "base_domains": [
+        "CTL",
+        "ENG",
+        "RSP",
+        "MOT"
+      ]
+    },
+    {
+      "code": "STORY",
+      "name": "Demonstração de decisões e processo",
+      "owner": "Direção de arte + narrativa + engenharia",
+      "base_domains": [
+        "NAR",
+        "CMP",
+        "MOT",
+        "TIP"
+      ]
+    },
+    {
+      "code": "DEMO",
+      "name": "Comparações, anotações e regras demonstráveis",
+      "owner": "Engenharia + conteúdo + revisor",
+      "base_domains": [
+        "CMP",
+        "DEM",
+        "VAL"
+      ]
+    },
+    {
+      "code": "LOCALE",
+      "name": "Idioma e continuidade de conteúdo",
+      "owner": "Conteúdo + tipografia + engenharia",
+      "base_domains": [
+        "CPY",
+        "TIP",
+        "RSP",
+        "ENG"
+      ]
+    },
+    {
+      "code": "CONTACT",
+      "name": "Contato, briefing e números",
+      "owner": "Copy + formulários + engenharia",
+      "base_domains": [
+        "CTL",
+        "CPY",
+        "CMP",
+        "ENG",
+        "MOT"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "CN-H",
+      "title": "Creative Niche: início",
+      "url": "https://www.creativeniche.com/",
+      "inspection": "web+browser",
+      "observed_on": "2026-11-30"
+    },
+    {
+      "source_id": "CN-C",
+      "title": "Creative Niche: contratação",
+      "url": "https://www.creativeniche.com/contact-us",
+      "inspection": "web+browser",
+      "observed_on": "2026-11-30"
+    },
+    {
+      "source_id": "SS-H",
+      "title": "Shortscut: início",
+      "url": "https://shortscut.com/",
+      "inspection": "web+browser",
+      "observed_on": "2026-11-30"
+    },
+    {
+      "source_id": "SS-S",
+      "title": "Shortscut: trabalhos sociais",
+      "url": "https://shortscut.com/social-content",
+      "inspection": "web+browser",
+      "observed_on": "2026-11-30"
+    },
+    {
+      "source_id": "SS-D",
+      "title": "Shortscut: detalhe de projeto",
+      "url": "https://shortscut.com/social-content?project=replit",
+      "inspection": "browser",
+      "observed_on": "2026-11-30"
+    },
+    {
+      "source_id": "SS-L",
+      "title": "Shortscut: lançamentos",
+      "url": "https://shortscut.com/launches",
+      "inspection": "web",
+      "observed_on": "2026-11-30"
+    },
+    {
+      "source_id": "EM-H",
+      "title": "Expand Marketing: início",
+      "url": "https://www.expandmarketing.io/",
+      "inspection": "web+browser",
+      "observed_on": "2026-11-30"
+    },
+    {
+      "source_id": "EM-B",
+      "title": "Expand: agenda",
+      "url": "https://calendly.com/expandconsult/consultation?month=2026-11",
+      "inspection": "browser",
+      "observed_on": "2026-11-30"
+    },
+    {
+      "source_id": "SB-H",
+      "title": "SB Webdesign: início",
+      "url": "https://sbwebdesign.ch/",
+      "inspection": "web+browser",
+      "observed_on": "2026-11-30"
+    },
+    {
+      "source_id": "SB-C",
+      "title": "SB Webdesign: contato",
+      "url": "https://sbwebdesign.ch/contact",
+      "inspection": "web+browser",
+      "observed_on": "2026-11-30"
+    },
+    {
+      "source_id": "SB-P",
+      "title": "SB Webdesign: preços",
+      "url": "https://sbwebdesign.ch/pricing",
+      "inspection": "web+browser",
+      "observed_on": "2026-11-30"
+    },
+    {
+      "source_id": "LL-H",
+      "title": "Lucas Lima: início",
+      "url": "https://www.lucaslima.design/",
+      "inspection": "web+browser",
+      "observed_on": "2026-11-30"
+    },
+    {
+      "source_id": "LL-ST",
+      "title": "Lucas Lima: estabilidade do layout",
+      "url": "https://www.lucaslima.design/writing/keep-the-layout-steady",
+      "inspection": "web+browser",
+      "observed_on": "2026-11-30"
+    },
+    {
+      "source_id": "LL-DS",
+      "title": "Lucas Lima: estudo de design system",
+      "url": "https://www.lucaslima.design/design-system",
+      "inspection": "web+browser",
+      "observed_on": "2026-11-30"
+    },
+    {
+      "source_id": "LL-AG",
+      "title": "Lucas Lima: workflow com agentes",
+      "url": "https://www.lucaslima.design/writing/learning-to-build-with-agents",
+      "inspection": "web",
+      "observed_on": "2026-11-30"
+    },
+    {
+      "source_id": "LL-SY",
+      "title": "Lucas Lima: regras de sistemas",
+      "url": "https://www.lucaslima.design/writing/on-building-systems",
+      "inspection": "web",
+      "observed_on": "2026-11-30"
+    },
+    {
+      "source_id": "LL-PTST",
+      "title": "Lucas Lima: artigo em português",
+      "url": "https://www.lucaslima.design/pt/writing/keep-the-layout-steady",
+      "inspection": "browser",
+      "observed_on": "2026-11-30"
+    },
+    {
+      "source_id": "LL-PTDS",
+      "title": "Lucas Lima: caso em português",
+      "url": "https://www.lucaslima.design/pt/design-system",
+      "inspection": "browser",
+      "observed_on": "2026-11-30"
+    }
+  ],
+  "observations": [
+    {
+      "evidence_id": "CN01",
+      "source_ids": [
+        "CN-H",
+        "CN-C"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Cabeçalho fixo separa vagas e contratação; o CTA de contratação abriu a página de contato.",
+      "limit": null
+    },
+    {
+      "evidence_id": "CN02",
+      "source_ids": [
+        "CN-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Colagens escalonadas, reentrâncias, textura diagonal e faixas com contorno recortado repetem a linguagem de forma.",
+      "limit": "A propriedade do recorte no asset ou no contêiner não foi recuperada."
+    },
+    {
+      "evidence_id": "CN03",
+      "source_ids": [
+        "CN-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Retratos em losangos e linhas tracejadas conectam unidades da composição do hero.",
+      "limit": null
+    },
+    {
+      "evidence_id": "CN04",
+      "source_ids": [
+        "CN-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Faixas de marcas se deslocaram entre capturas; DOM contém cópias. Cargos aparecem em linhas com bordas esmaecidas.",
+      "limit": "Velocidade, período e emenda não foram medidos."
+    },
+    {
+      "evidence_id": "CN05",
+      "source_ids": [
+        "CN-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Avançar o carrossel alterou relato, atribuição e indicador; controles têm moldura em losango.",
+      "limit": null
+    },
+    {
+      "evidence_id": "CN06",
+      "source_ids": [
+        "CN-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Menu abriu e fechou; na captura aberta, itens se sobrepunham ao conteúdo abaixo e havia rótulos provisórios.",
+      "limit": null
+    },
+    {
+      "evidence_id": "CN07",
+      "source_ids": [
+        "CN-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Seções com opacidade inicial zero se tornaram visíveis depois de rolar até elas.",
+      "limit": null
+    },
+    {
+      "evidence_id": "CN08",
+      "source_ids": [
+        "CN-C"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Alternar a origem do contato manteve o campo de indicação visível. Opção inicial e uma resposta distinta compartilhavam value.",
+      "limit": "Sem envio; sem inferência sobre recebimento no CRM."
+    },
+    {
+      "evidence_id": "CN09",
+      "source_ids": [
+        "CN-H"
+      ],
+      "evidence_level": "EVIDÊNCIA",
+      "summary": "A página publica marcas, prêmios, métricas e depoimentos.",
+      "limit": "Alegações comerciais não auditadas."
+    },
+    {
+      "evidence_id": "CN10",
+      "source_ids": [
+        "CN-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Foram lidos estilos computados e caixas de títulos, CTAs, superfícies e cabeçalho no desktop.",
+      "limit": null
+    },
+    {
+      "evidence_id": "CN11",
+      "source_ids": [
+        "CN-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Banner central de cookies e aviso institucional inferior coexistiram; foram dispensados separadamente.",
+      "limit": null
+    },
+    {
+      "evidence_id": "SS-O01",
+      "source_ids": [
+        "SS-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Hero usa palavras monumentais e mídia em um intervalo da frase; frames mudam sem alterar a silhueta.",
+      "limit": null
+    },
+    {
+      "evidence_id": "SS-O02",
+      "source_ids": [
+        "SS-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Título visual fragmentado convive com H1 separado para leitura semântica.",
+      "limit": null
+    },
+    {
+      "evidence_id": "SS-O03",
+      "source_ids": [
+        "SS-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Marcas se deslocam em faixa e aparecem duplicadas na estrutura de renderização.",
+      "limit": null
+    },
+    {
+      "evidence_id": "SS-O04",
+      "source_ids": [
+        "SS-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Rolagem entre cases mudou o painel sticky de texto e métricas para acompanhar a mídia correspondente.",
+      "limit": null
+    },
+    {
+      "evidence_id": "SS-O05",
+      "source_ids": [
+        "SS-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Vídeos próximos estavam reproduzindo; anteriores pausados; distantes ainda sem fonte atribuída.",
+      "limit": null
+    },
+    {
+      "evidence_id": "SS-O06",
+      "source_ids": [
+        "SS-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Mensagens iniciais de mídia indisponível deram lugar a vídeos carregados após a entrada na região.",
+      "limit": null
+    },
+    {
+      "evidence_id": "SS-O07",
+      "source_ids": [
+        "SS-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Área de projeto apresentou rótulo contextual junto ao ponteiro.",
+      "limit": null
+    },
+    {
+      "evidence_id": "SS-O08",
+      "source_ids": [
+        "SS-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Trocar serviço recolheu uma descrição, abriu outra e mudou seleção e mídia intercalada no título.",
+      "limit": null
+    },
+    {
+      "evidence_id": "SS-O09",
+      "source_ids": [
+        "SS-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Régua com marcações temporais e peças semelhantes a arquivos evocam o processo de edição.",
+      "limit": null
+    },
+    {
+      "evidence_id": "SS-O10",
+      "source_ids": [
+        "SS-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Carrossel avançou um depoimento com vídeo; controles distintos tinham o mesmo nome acessível.",
+      "limit": null
+    },
+    {
+      "evidence_id": "SS-O11",
+      "source_ids": [
+        "SS-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Rodapé reúne contato, informação local, relógio e controle de retorno ao topo, que foi acionado.",
+      "limit": null
+    },
+    {
+      "evidence_id": "SS-O12",
+      "source_ids": [
+        "SS-S",
+        "SS-D"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Abrir projeto pela home criou painel lateral e query de projeto; fechar retirou a query.",
+      "limit": null
+    },
+    {
+      "evidence_id": "SS-O13",
+      "source_ids": [
+        "SS-D"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Drawer assumiu rolagem interna e bloqueou a página; painéis inativos permaneceram deslocados no DOM.",
+      "limit": null
+    },
+    {
+      "evidence_id": "SS-O14",
+      "source_ids": [
+        "SS-S"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Filtro por regime de produção mudou a seleção; contador editorial permaneceu com o total anterior.",
+      "limit": null
+    },
+    {
+      "evidence_id": "SS-O15",
+      "source_ids": [
+        "SS-S"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Após filtro, uma captura apresentou barra horizontal no limite inferior, sem diagnóstico de causa.",
+      "limit": null
+    },
+    {
+      "evidence_id": "SS-O16",
+      "source_ids": [
+        "SS-H"
+      ],
+      "evidence_level": "EVIDÊNCIA",
+      "summary": "Métricas e relatos são publicados pelo próprio estúdio; contratação aponta a formulário externo.",
+      "limit": null
+    },
+    {
+      "evidence_id": "SS-O17",
+      "source_ids": [
+        "SS-S",
+        "SS-L"
+      ],
+      "evidence_level": "EVIDÊNCIA",
+      "summary": "Coleção social e lançamentos organizam a exploração por eixos diferentes.",
+      "limit": null
+    },
+    {
+      "evidence_id": "EM-HOME",
+      "source_ids": [
+        "EM-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Hero escuro contém título fragmentado, destaque cromático e duas faixas móveis de imagens quadradas.",
+      "limit": null
+    },
+    {
+      "evidence_id": "EM-MEASURE",
+      "source_ids": [
+        "EM-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Títulos, itens da galeria, card de serviço e área do embed foram medidos no desktop.",
+      "limit": null
+    },
+    {
+      "evidence_id": "EM-REEL",
+      "source_ids": [
+        "EM-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Player incorporado mostrou controles e rolagem vertical interna na área destinada ao vídeo.",
+      "limit": "Reprodução integral não confirmada."
+    },
+    {
+      "evidence_id": "EM-SERVICES",
+      "source_ids": [
+        "EM-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Serviços são apresentados em quadros ilustrados; etiquetas de uma variante não coincidiam com a taxonomia extraída de outra.",
+      "limit": null
+    },
+    {
+      "evidence_id": "EM-REVIEWS",
+      "source_ids": [
+        "EM-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Cards de depoimentos apresentam trechos enfatizados e atribuição.",
+      "limit": "Autenticidade e eficácia comercial não auditadas."
+    },
+    {
+      "evidence_id": "EM-BOOKING",
+      "source_ids": [
+        "EM-H",
+        "EM-B"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "CTA abriu agenda externa com identidade da empresa, duração de 30 minutos, calendário e fuso.",
+      "limit": "Sem reserva; sem submissão de dados."
+    },
+    {
+      "evidence_id": "SB-MANIFEST",
+      "source_ids": [
+        "SB-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Mesmo manifesto passa por fases de estilo; painel de propriedades, seleção e medidas acompanham a demonstração.",
+      "limit": null
+    },
+    {
+      "evidence_id": "SB-TEAM",
+      "source_ids": [
+        "SB-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Cursores identificados dramatizam a colaboração e se relacionam com a apresentação da dupla.",
+      "limit": null
+    },
+    {
+      "evidence_id": "SB-PROJECTS",
+      "source_ids": [
+        "SB-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Uma linha de projeto ativou uma prévia inclinada sobre a lista.",
+      "limit": null
+    },
+    {
+      "evidence_id": "SB-PROCESS",
+      "source_ids": [
+        "SB-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Etapas se distribuem ao longo de curva com destaque progressivo do traço e dos marcos.",
+      "limit": null
+    },
+    {
+      "evidence_id": "SB-CONTACT",
+      "source_ids": [
+        "SB-C"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Campos e grupos de opção formam uma frase; seleção de escopo por rádio foi acionada.",
+      "limit": "Sem preenchimento pessoal ou envio."
+    },
+    {
+      "evidence_id": "SB-PRICING",
+      "source_ids": [
+        "SB-P"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Valores animados anteriores ao gatilho convergiram aos preços finais acessíveis depois da entrada na região.",
+      "limit": "Valores intermediários não são defeito confirmado."
+    },
+    {
+      "evidence_id": "LL-HOME",
+      "source_ids": [
+        "LL-H"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Portfólio editorial combina peças com formatos diferentes, navegação em cápsulas e preview com pausa independente do link.",
+      "limit": null
+    },
+    {
+      "evidence_id": "LL-STABILITY",
+      "source_ids": [
+        "LL-ST",
+        "LL-PTST"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Replay de comparações e mudança de idioma foram acionados; geometria relativa e larguras foram medidas.",
+      "limit": "Comparações de tabela e botão testadas; a comparação de imagem foi apenas lida."
+    },
+    {
+      "evidence_id": "LL-CASE",
+      "source_ids": [
+        "LL-DS",
+        "LL-PTDS"
+      ],
+      "evidence_level": "TESTADO",
+      "summary": "Hotspot e nota responderam à seleção; índice marcou seção corrente; demo combinou severidade com título longo.",
+      "limit": null
+    },
+    {
+      "evidence_id": "LL-AGENTS",
+      "source_ids": [
+        "LL-AG"
+      ],
+      "evidence_level": "EVIDÊNCIA",
+      "summary": "Artigo publica exemplo de decisão de animação associada à sua verificação.",
+      "limit": "Demonstração desse artigo não acionada."
+    },
+    {
+      "evidence_id": "LL-SYSTEMS",
+      "source_ids": [
+        "LL-SY"
+      ],
+      "evidence_level": "EVIDÊNCIA",
+      "summary": "Artigo apresenta contexto, escolha, teste e falha como parte de regras de sistema.",
+      "limit": "Demonstrações desse artigo não acionadas."
+    }
+  ],
+  "measured_samples": [
+    {
+      "site": "Creative Niche",
+      "element": "H1",
+      "value": "Space Grotesk; 54px; 700; entrelinha 50px",
+      "method": "CSS computado",
+      "context": "Desktop 1363 × 936 CSS px; amostra da sessão"
+    },
+    {
+      "site": "Creative Niche",
+      "element": "Parágrafo",
+      "value": "Prompt; 16px; entrelinha 24px; rgb(167,167,167)",
+      "method": "CSS computado",
+      "context": "Desktop 1363 × 936 CSS px; amostra da sessão"
+    },
+    {
+      "site": "Creative Niche",
+      "element": "Fundo e superfície",
+      "value": "#0A0C10 / #111317",
+      "method": "CSS computado",
+      "context": "Desktop 1363 × 936 CSS px; amostra da sessão"
+    },
+    {
+      "site": "Creative Niche",
+      "element": "CTA",
+      "value": "#F4FE7C; texto #13131A; raio 8px; Prompt 14px",
+      "method": "CSS computado",
+      "context": "Desktop 1363 × 936 CSS px; amostra da sessão"
+    },
+    {
+      "site": "Creative Niche",
+      "element": "Altura de CTA",
+      "value": "40px no header; 60px no hero",
+      "method": "Caixa renderizada",
+      "context": "Desktop 1363 × 936 CSS px; amostra da sessão"
+    },
+    {
+      "site": "Creative Niche",
+      "element": "Cabeçalho",
+      "value": "fixed; top 0; altura 89px; z-index 100",
+      "method": "CSS computado",
+      "context": "Desktop 1363 × 936 CSS px; amostra da sessão"
+    },
+    {
+      "site": "Shortscut",
+      "element": "Display",
+      "value": "Gt Standard; 124,15px; 700; entrelinha 111,735px; tracking −4,966px",
+      "method": "CSS computado",
+      "context": "Desktop 1363 × 936 CSS px; amostra da sessão"
+    },
+    {
+      "site": "Shortscut",
+      "element": "Superfícies",
+      "value": "#FEFCF6 em hero/cases/serviços na amostra; #EAE9E5 em depoimentos",
+      "method": "CSS computado",
+      "context": "Desktop 1363 × 936 CSS px; amostra da sessão"
+    },
+    {
+      "site": "Shortscut",
+      "element": "Acento",
+      "value": "#FF4500 em métricas",
+      "method": "CSS computado",
+      "context": "Desktop 1363 × 936 CSS px; amostra da sessão"
+    },
+    {
+      "site": "Shortscut",
+      "element": "Coluna sticky",
+      "value": "539,625 × 936px",
+      "method": "Caixa renderizada",
+      "context": "Desktop 1363 × 936 CSS px; amostra da sessão"
+    },
+    {
+      "site": "Shortscut",
+      "element": "Vídeo de case",
+      "value": "761,875 × 428,546875px",
+      "method": "Caixa renderizada",
+      "context": "Desktop 1363 × 936 CSS px; amostra da sessão"
+    },
+    {
+      "site": "Shortscut",
+      "element": "Drawer",
+      "value": "749,25 × 905,5px; topo 15,25px",
+      "method": "Caixa renderizada",
+      "context": "Estado aberto do projeto Replit no desktop"
+    },
+    {
+      "site": "Expand Marketing",
+      "element": "H1",
+      "value": "Inter Tight; 58px; entrelinha 58px",
+      "method": "CSS computado",
+      "context": "Desktop 1363 × 936 CSS px; amostra da sessão"
+    },
+    {
+      "site": "Expand Marketing",
+      "element": "H2 / acento",
+      "value": "48px / 48px; azul rgb(1,162,255) no trecho destacado",
+      "method": "CSS computado",
+      "context": "Desktop 1363 × 936 CSS px; amostra da sessão"
+    },
+    {
+      "site": "Expand Marketing",
+      "element": "Galeria",
+      "value": "Itens 180 × 180px; distância entre origens 204px; gap derivado 24px",
+      "method": "Geometria e diferença de coordenadas",
+      "context": "Desktop 1363 × 936 CSS px; amostra da sessão"
+    },
+    {
+      "site": "Expand Marketing",
+      "element": "Serviço",
+      "value": "Quadro ~1227,55 × 548,80px; raio 24px",
+      "method": "Caixa renderizada + CSS",
+      "context": "Desktop 1363 × 936 CSS px; amostra da sessão"
+    },
+    {
+      "site": "Expand Marketing",
+      "element": "Embed",
+      "value": "Área ~1046,39 × 351px com rolagem interna observada",
+      "method": "Caixa renderizada + inspeção visual",
+      "context": "Desktop 1363 × 936 CSS px; amostra da sessão"
+    },
+    {
+      "site": "SB Webdesign",
+      "element": "Hero",
+      "value": "Bricolage Grotesque; 243,454px; entrelinha 199,632px",
+      "method": "CSS computado",
+      "context": "Primeiro estado medido no desktop; não tratado como token para qualquer largura"
+    },
+    {
+      "site": "SB Webdesign",
+      "element": "Manifesto: palco",
+      "value": "4680px de altura = 5 × 936px",
+      "method": "Geometria da seção",
+      "context": "Desktop 1363 × 936 CSS px; amostra da sessão"
+    },
+    {
+      "site": "SB Webdesign",
+      "element": "Manifesto: fase inicial",
+      "value": "16px; peso 400; entrelinha 24px; rgb(18,18,18)",
+      "method": "CSS computado",
+      "context": "Scroll y=936; indicador 00/05"
+    },
+    {
+      "site": "SB Webdesign",
+      "element": "Manifesto: fase intermediária",
+      "value": "87,9px; entrelinha 96,69px; peso computado 424; painel amostrado 420",
+      "method": "CSS e painel em leituras não simultâneas",
+      "context": "Scroll y=1872; indicador 02/05; não é divergência comprovada"
+    },
+    {
+      "site": "SB Webdesign",
+      "element": "Manifesto: fase avançada",
+      "value": "87,9px; peso 790; entrelinha 80,868px; tracking −4,395px",
+      "method": "CSS computado",
+      "context": "Scroll y=3744; indicador 04/05"
+    },
+    {
+      "site": "SB Webdesign",
+      "element": "Manifesto: painel final",
+      "value": "88; peso 790; tracking −5%; entrelinha 92%; acento #3a1fff; sublinhado 100%; caixa 879 × 404",
+      "method": "Valores exibidos no painel",
+      "context": "Scroll y=4680; indicador 05/05; rótulo de artboard não equivale ao viewport"
+    },
+    {
+      "site": "SB Webdesign",
+      "element": "Navegação",
+      "value": "JetBrains Mono; 13px",
+      "method": "CSS computado",
+      "context": "Desktop 1363 × 936 CSS px; amostra da sessão"
+    },
+    {
+      "site": "Lucas Lima",
+      "element": "H1",
+      "value": "General Sans; 95,4012px; 500; entrelinha 85,8611px; tracking −4,29305px",
+      "method": "CSS computado",
+      "context": "Desktop 1363 × 936 CSS px; amostra da sessão"
+    },
+    {
+      "site": "Lucas Lima",
+      "element": "Fundo / corpo",
+      "value": "rgb(244,244,242); pilha do corpo inicia em Inter Variable",
+      "method": "CSS computado",
+      "context": "Desktop 1363 × 936 CSS px; amostra da sessão"
+    },
+    {
+      "site": "Lucas Lima",
+      "element": "Cabeçalho",
+      "value": "fixed; top 16px; altura 44px",
+      "method": "CSS computado",
+      "context": "Desktop 1363 × 936 CSS px; amostra da sessão"
+    },
+    {
+      "site": "Lucas Lima",
+      "element": "Peças editoriais",
+      "value": "Vertical: link completo 406,65625 × 606,859375px; horizontal: 735,65625 × 538,15625px",
+      "method": "Caixas renderizadas",
+      "context": "Links incluem títulos e legendas; não são apenas proporções de capa"
+    },
+    {
+      "site": "Lucas Lima",
+      "element": "Comparação de tabela",
+      "value": "Campo relativo ao painel: sem reserva 245,4375 → 137,4375 → 245,4375px; com reserva 245,4375px constante",
+      "method": "Medição relativa ao mesmo painel",
+      "context": "Replay simulado; não é medição de CLS ou da rede"
+    },
+    {
+      "site": "Lucas Lima",
+      "element": "Comparação de botão",
+      "value": "Por conteúdo: 90,109375 → 44px; com reserva: 99,328125px nos dois estados",
+      "method": "Largura renderizada",
+      "context": "Final → processamento em inglês"
+    },
+    {
+      "site": "Lucas Lima",
+      "element": "Botão depois de trocar idioma",
+      "value": "Com reserva: 132,984375px; estado final preservado",
+      "method": "Largura renderizada",
+      "context": "Após mudança para português"
+    },
+    {
+      "site": "Lucas Lima",
+      "element": "Hotspot selecionado",
+      "value": "left 17,2%; top 15%; vínculo à nota e estado ativo compartilhado",
+      "method": "CSS e atributos DOM",
+      "context": "Marcador 3 do estudo de caso"
+    }
+  ],
+  "parameters": [
+    {
+      "group": "Observação e medição",
+      "key": "reference.rendered_instance_map",
+      "title": "Mapa entre conteúdo lógico e cópias renderizadas",
+      "value_type": "object[]",
+      "related_base_ids": [
+        "ENG-009",
+        "MOT-018",
+        "VAL-004"
+      ],
+      "evidence_ids": [
+        "CN04",
+        "EM-HOME",
+        "SS-O03"
+      ],
+      "activation": "Quando extração textual repete títulos, marcas ou cards.",
+      "resolution_rule": "Identificar a entidade lógica, suas instâncias por largura e as cópias destinadas a loops. Registrar qual instância está visível no estado capturado e qual é apenas duplicação técnica.",
+      "acceptance": "Uma extração de conteúdo não cria seções, projetos ou títulos adicionais só porque existem cópias no DOM; comparar mapa com a composição visível.",
+      "contribution": "Torna explícita a desduplicação da referência antes de derivar arquitetura ou quantidade de componentes.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-001",
+      "group_code": "OBS",
+      "owner": "Analista da referência + revisor",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Observação e medição",
+      "key": "reference.temporal_state_diagnosis",
+      "title": "Diagnóstico de estado transitório",
+      "value_type": "state_graph",
+      "related_base_ids": [
+        "MOT-011",
+        "MOT-035",
+        "VAL-029",
+        "VAL-002",
+        "VAL-025",
+        "VAL-033",
+        "VAL-006"
+      ],
+      "evidence_ids": [
+        "CN07",
+        "SS-O06",
+        "SB-PRICING",
+        "SS-O12",
+        "SS-O14"
+      ],
+      "activation": "Quando a primeira captura apresenta texto invisível, mídia ausente ou número intermediário.",
+      "resolution_rule": "Relacionar captura inicial, gatilho observado e estado estabilizado. Classificar espera, lazy loading, animação em curso e falha persistente separadamente. Registrar o evento executado e o que mudou; não aguardar indefinidamente por um estado imaginado. Em números animados, comparar DOM anterior ao gatilho, aparência durante a transição e valor final; o valor comercial deve permanecer separado da projeção transitória.",
+      "acceptance": "A classificação de falha traz uma tentativa reproduzível e estado final; elementos que aparecem depois do gatilho não são catalogados como removidos.",
+      "contribution": "Acrescenta um diagnóstico temporal da engenharia reversa, antes de transformar uma aparência momentânea em regra.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-002",
+      "group_code": "OBS",
+      "owner": "Analista da referência + revisor",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Observação e medição",
+      "key": "reference.measurement_provenance",
+      "title": "Proveniência de cada medida",
+      "value_type": "measurement_record[]",
+      "related_base_ids": [
+        "ORQ-009",
+        "VAL-002",
+        "COR-040",
+        "ENG-003",
+        "VAL-029"
+      ],
+      "evidence_ids": [
+        "CN10",
+        "EM-MEASURE",
+        "SB-MANIFEST",
+        "LL-STABILITY",
+        "LL-HOME",
+        "LL-CASE",
+        "SS-O01",
+        "SS-O04"
+      ],
+      "activation": "Quando o catálogo registra tamanhos, cores, posições ou tempos.",
+      "resolution_rule": "Separar valor computado no DOM, valor lido em painel demonstrativo, medida de geometria, estimativa visual e escolha para o novo projeto. Guardar unidade, elemento, estado e viewport. Nunca tratar o painel ilustrativo como CSS aplicado sem cruzar as duas fontes. Identificar a camada que efetivamente pinta a região: body, seção, imagem, overlay ou combinação. A cor computada de uma camada isolada não é automaticamente a cor aparente final.",
+      "acceptance": "Toda medida numérica possui método e contexto; o token resolvido para o novo projeto tem origem própria e não substitui o registro da referência.",
+      "contribution": "Distingue medidas do site, números de uma demonstração e decisões do projeto em registros separados.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-003",
+      "group_code": "OBS",
+      "owner": "Analista da referência + revisor",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Observação e medição",
+      "key": "validation.geometry_reference_frame",
+      "title": "Referencial da medição geométrica",
+      "value_type": "object",
+      "related_base_ids": [
+        "VAL-002",
+        "VAL-027",
+        "VAL-029"
+      ],
+      "evidence_ids": [
+        "LL-STABILITY"
+      ],
+      "activation": "Quando uma validação afirma que um elemento se deslocou ou manteve sua posição entre estados.",
+      "resolution_rule": "Declarar se o referencial é documento, viewport, componente ou âncora irmã. Comparar geometria interna relativamente ao mesmo contêiner e registrar scroll separadamente; manter estado e unidade associados à amostra.",
+      "acceptance": "O resultado separa deslocamento do componente de rolagem automática do navegador. Para componentes cuja geometria não depende da rolagem, repetir a medição a partir de outra posição de scroll mantém o mesmo delta interno. Nos demais, registrar também a fase do efeito e comparar estados equivalentes.",
+      "contribution": "Evita falso diagnóstico de instabilidade causado por comparar coordenadas de viewport enquanto o browser também se move.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-004",
+      "group_code": "OBS",
+      "owner": "Analista da referência + revisor",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Geometria, tipografia e metáfora visual",
+      "key": "geometry.stepped_media_silhouette",
+      "title": "Silhueta escalonada de mídia",
+      "value_type": "path_spec",
+      "related_base_ids": [
+        "ART-011",
+        "SUP-017",
+        "MID-017"
+      ],
+      "evidence_ids": [
+        "CN02"
+      ],
+      "activation": "Quando a mídia ocupa uma forma com reentrâncias e vários segmentos.",
+      "resolution_rule": "Definir sequência de segmentos, áreas ocupadas e recortadas, âncoras do assunto e proporção da silhueta. Identificar se o recorte pertence ao asset ou ao contêiner para evitar aplicar a máscara duas vezes. Resolver a forma novamente no mobile quando a fotografia perder seu foco.",
+      "acceptance": "Rosto ou objeto principal permanece dentro da área segura nos recortes aprovados; nenhum degrau revela fundo ou canto inesperado; o mesmo asset funciona nas variantes declaradas.",
+      "contribution": "Especializa máscaras genéricas em silhuetas escalonadas com propriedade explícita do recorte.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-005",
+      "group_code": "GEO",
+      "owner": "Diretor de arte + tipografia + componentes",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Geometria, tipografia e metáfora visual",
+      "key": "geometry.concave_convex_corner_pair",
+      "title": "Par de cantos côncavos e convexos",
+      "value_type": "object",
+      "related_base_ids": [
+        "SUP-004",
+        "SUP-006",
+        "SUP-017"
+      ],
+      "evidence_ids": [
+        "CN02"
+      ],
+      "activation": "Quando uma reentrância se encontra com cantos externos arredondados.",
+      "resolution_rule": "Resolver raio externo, raio interno, espessura do braço da forma e continuidade nas junções. Manter espessura suficiente para não inverter a curva nem eliminar o braço em telas menores.",
+      "acceptance": "Junções não apresentam bico, entalhe quadrado acidental ou redução de braço abaixo do limite definido; ampliar e reduzir a forma mantém a topologia.",
+      "contribution": "Acrescenta geometria de canto interno e limites topológicos que o sistema comum de raios não descreve.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-006",
+      "group_code": "GEO",
+      "owner": "Diretor de arte + tipografia + componentes",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Geometria, tipografia e metáfora visual",
+      "key": "geometry.notched_band_contour",
+      "title": "Contorno de faixa com chanfros",
+      "value_type": "object",
+      "related_base_ids": [
+        "SUP-025",
+        "SUP-022",
+        "COM-013"
+      ],
+      "evidence_ids": [
+        "CN02"
+      ],
+      "activation": "Quando logos, prêmios ou outra coleção ficam numa faixa com bordas recortadas.",
+      "resolution_rule": "Definir percurso da linha, inclinação do chanfro, largura das extremidades e distância entre superfície e contorno. Fixar quais segmentos acompanham a largura disponível e quais preservam sua proporção.",
+      "acceptance": "As duas extremidades continuam conectadas à linha em largura estreita e larga; a borda não atravessa marcas nem sugere um botão quando a faixa é apenas expositiva.",
+      "contribution": "Transforma um divisor decorativo em geometria reproduzível com segmentos fixos e variáveis.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-007",
+      "group_code": "GEO",
+      "owner": "Diretor de arte + tipografia + componentes",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Geometria, tipografia e metáfora visual",
+      "key": "geometry.rotated_shell_upright_content",
+      "title": "Moldura girada com conteúdo orientado",
+      "value_type": "object",
+      "related_base_ids": [
+        "SUP-029",
+        "CTL-002",
+        "SUP-027"
+      ],
+      "evidence_ids": [
+        "CN03",
+        "CN05"
+      ],
+      "activation": "Quando losangos ou molduras giradas contêm rosto, seta ou texto.",
+      "resolution_rule": "Separar rotação da moldura, orientação interna, recorte e área interativa. Resolver se a imagem acompanha ou compensa a rotação; reservar espaço entre cantos de molduras vizinhas e entre ícone e arestas.",
+      "acceptance": "A seta conserva a direção da ação e o rosto permanece identificável; foco e alvo clicável cobrem o controle inteiro sem sobrepor outro alvo.",
+      "contribution": "Acrescenta duas transformações independentes ao sistema de avatares e botões.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-008",
+      "group_code": "GEO",
+      "owner": "Diretor de arte + tipografia + componentes",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Geometria, tipografia e metáfora visual",
+      "key": "geometry.connector_landmark_anchors",
+      "title": "Conectores presos a marcos do conteúdo",
+      "value_type": "anchor_pair[]",
+      "related_base_ids": [
+        "SUP-022",
+        "SUP-023",
+        "COM-005"
+      ],
+      "evidence_ids": [
+        "CN03"
+      ],
+      "activation": "Quando linhas tracejadas ou fios conectam retratos, títulos e etiquetas.",
+      "resolution_rule": "Ancorar início e fim em marcos nomeados dos componentes, com folgas e camada próprias. Recalcular o trecho livre depois de fonte ou conteúdo mudar; no mobile, escolher nova ligação ou remover somente o conector decorativo.",
+      "acceptance": "A linha acompanha os elementos após quebra de título e substituição de etiqueta; não corta texto nem captura clique destinado ao controle.",
+      "contribution": "Especifica a relação geométrica entre ornamento e elementos vivos em vez de posicionar uma linha por coordenadas soltas.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-009",
+      "group_code": "GEO",
+      "owner": "Diretor de arte + tipografia + componentes",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Geometria, tipografia e metáfora visual",
+      "key": "geometry.texture_companion_void",
+      "title": "Textura em área complementar do recorte",
+      "value_type": "object",
+      "related_base_ids": [
+        "SUP-015",
+        "SUP-016",
+        "ART-013"
+      ],
+      "evidence_ids": [
+        "CN02"
+      ],
+      "activation": "Quando a silhueta da mídia deixa uma área usada como motivo gráfico.",
+      "resolution_rule": "Definir qual vazio da composição recebe textura, sua relação de escala com a fotografia e distância do ponto focal. A textura acompanha a geometria complementar sem ser interpretada como imagem faltante ou superfície clicável.",
+      "acceptance": "Trocar a fotografia não desloca a textura sobre o assunto; em escala menor, o padrão permanece distinguível ou recebe uma variante simplificada deliberada.",
+      "contribution": "Vincula a textura ao espaço negativo produzido por outra peça, além da densidade genérica de padrão.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-010",
+      "group_code": "GEO",
+      "owner": "Diretor de arte + tipografia + componentes",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Geometria, tipografia e metáfora visual",
+      "key": "headline.media_slot_contract",
+      "title": "Mídia integrada à frase de destaque",
+      "value_type": "object",
+      "related_base_ids": [
+        "ART-017",
+        "TIP-024",
+        "TIP-025",
+        "CMP-035",
+        "MID-038"
+      ],
+      "evidence_ids": [
+        "SS-O01"
+      ],
+      "activation": "título que intercala palavras e imagem/vídeo, como SS-O01.",
+      "resolution_rule": "ordem dos segmentos, posição de cada slot, proporção, altura em relação à letra, largura mínima/máxima, baseline, afastamento e substituto estático. Definir recomposição quando o idioma mudar.",
+      "acceptance": "trocar o frame, atrasar mídia e substituir a frase por sua versão longa não desloca nem desmonta as unidades de leitura; na largura estreita, a ordem mantém sentido.",
+      "contribution": "contratos de tokens multimodais dentro de uma frase; a base define tipografia/mídia separadamente.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-011",
+      "group_code": "GEO",
+      "owner": "Diretor de arte + tipografia + componentes",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Geometria, tipografia e metáfora visual",
+      "key": "headline.visual_semantic_equivalence",
+      "title": "Equivalência entre título visual e semântico",
+      "value_type": "object",
+      "related_base_ids": [
+        "COM-003",
+        "TIP-003",
+        "CPY-010",
+        "ENG-028",
+        "MOT-009",
+        "RSP-007",
+        "VAL-006"
+      ],
+      "evidence_ids": [
+        "SS-O02",
+        "LL-HOME",
+        "EM-HOME"
+      ],
+      "activation": "frase visual composta por letras, spans e mídia com título semântico paralelo, como SS-O02.",
+      "resolution_rule": "frase canônica, ordem de leitura, ocultação das cópias decorativas, função alternativa da mídia e proibição de introduzir promessa diferente na versão assistiva. Preservar espaços, acentos, ligaturas e equivalência ao traduzir; a ordem da serialização do DOM não basta para inferir uma quebra visual.",
+      "acceptance": "árvore acessível apresenta uma frase completa uma vez; remoção de CSS/JS preserva o assunto e cada variação visual continua equivalente à frase canônica. Ler a árvore e selecionar/copiar o título conserva uma frase inteligível, inclusive durante a transição.",
+      "contribution": "correspondência entre representações paralelas do mesmo título, além de escolher H1–H6.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-012",
+      "group_code": "GEO",
+      "owner": "Diretor de arte + tipografia + componentes",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Geometria, tipografia e metáfora visual",
+      "key": "service.typographic_accordion",
+      "title": "Acordeão tipográfico com mídia",
+      "value_type": "object",
+      "related_base_ids": [
+        "CMP-007",
+        "CMP-008",
+        "COM-025",
+        "MOT-034",
+        "ENG-028"
+      ],
+      "evidence_ids": [
+        "SS-O08"
+      ],
+      "activation": "serviços apresentados como grandes linhas tipográficas expansíveis, como SS-O08.",
+      "resolution_rule": "unidade clicável, palavra anterior/posterior ao slot de mídia, geometria fechada/aberta, descrição, índice, estado selecionado e máximo de itens abertos.",
+      "acceptance": "clique e teclado alternam o mesmo estado; a linha mantém leitura ao inserir mídia; foco continua visível; a abertura não torna inacessível o item seguinte.",
+      "contribution": "acordeão em que título, composição de palavras e mídia participam da expansão, não apenas um painel abaixo de uma barra.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-013",
+      "group_code": "GEO",
+      "owner": "Diretor de arte + tipografia + componentes",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Geometria, tipografia e metáfora visual",
+      "key": "brand.process_metaphor_contract",
+      "title": "Metáfora do processo na interface",
+      "value_type": "mapping",
+      "related_base_ids": [
+        "CON-012",
+        "ART-001",
+        "ART-016",
+        "MID-043",
+        "MOT-033"
+      ],
+      "evidence_ids": [
+        "SS-O09"
+      ],
+      "activation": "régua de segundos, linhas e peças que remetem à edição em SS-O09.",
+      "resolution_rule": "processo real evocado, elemento visual correspondente, função decorativa ou operável e sinais que distinguem ambos.",
+      "acceptance": "elementos decorativos não fingem medir progresso; controles que parecem operáveis respondem; retirar texto auxiliar não transforma ornamento em informação falsa.",
+      "contribution": "correspondência explícita entre linguagem do trabalho e gramática da interface, com contrato de honestidade funcional.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-014",
+      "group_code": "GEO",
+      "owner": "Diretor de arte + tipografia + componentes",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Geometria, tipografia e metáfora visual",
+      "key": "media.editorial_file_tile",
+      "title": "Peça editorial com nome de arquivo",
+      "value_type": "object",
+      "related_base_ids": [
+        "TIP-034",
+        "CMP-021",
+        "CMP-024",
+        "CPY-020"
+      ],
+      "evidence_ids": [
+        "SS-O09"
+      ],
+      "activation": "peças que exibem nomes de arquivos e miniaturas, como SS-O09.",
+      "resolution_rule": "nome editorial versus nome de download, extensão verdadeira ou rótulo metafórico, truncamento que preserve identificação, preview e ação anunciada.",
+      "acceptance": "títulos longos continuam distinguíveis; a pessoa não interpreta reprodução como download por causa de uma extensão falsa; o nome completo pode ser consultado quando necessário.",
+      "contribution": "tratamento de uma linguagem de arquivo usada como peça editorial.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-015",
+      "group_code": "GEO",
+      "owner": "Diretor de arte + tipografia + componentes",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Geometria, tipografia e metáfora visual",
+      "key": "annotation.semantic_anchor",
+      "title": "Âncora semântica de sublinhados e gestos",
+      "value_type": "object",
+      "related_base_ids": [
+        "MID-043",
+        "SUP-022",
+        "RSP-009"
+      ],
+      "evidence_ids": [
+        "SB-MANIFEST"
+      ],
+      "activation": "Quando marcas desenhadas destacam parte específica de um texto.",
+      "resolution_rule": "sublinhados gestuais e marcas autorais se ancoram ao trecho semântico escolhido, com política para múltiplas linhas, baseline e distância das letras. Definir se se dividem por linha ou mudam de forma.",
+      "acceptance": "trocar comprimento do trecho ou largura do bloco mantém a marca no alvo e evita atravessar descendentes, pontuação ou palavras vizinhas.\n",
+      "contribution": "Reata gestos a palavras e linhas após reflow, em vez de manter coordenadas absolutas desconectadas.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-016",
+      "group_code": "GEO",
+      "owner": "Diretor de arte + tipografia + componentes",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Trilhos contínuos",
+      "key": "rail.cycle_geometry",
+      "title": "Geometria do ciclo com itens variáveis",
+      "value_type": "object",
+      "related_base_ids": [
+        "MOT-018",
+        "RSP-031",
+        "SUP-033"
+      ],
+      "evidence_ids": [
+        "CN04",
+        "EM-HOME"
+      ],
+      "activation": "Quando uma faixa contínua contém itens de larguras diferentes.",
+      "resolution_rule": "Calcular extensão do ciclo pela soma das larguras renderizadas dos itens e dos gaps, inclusive o intervalo de emenda. Separar coleção lógica de quantidade de cópias necessárias para cobrir o viewport; recalcular quando fontes ou mídia mudarem.",
+      "acceptance": "Observar duas emendas com itens curtos e longos não revela lacuna nem salto; a faixa continua preenchida depois de redimensionar.",
+      "contribution": "Explicita o cálculo geométrico do período, que o parâmetro genérico de loop deixa aberto.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-017",
+      "group_code": "RAIL",
+      "owner": "Interação + engenharia + composição",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Trilhos contínuos",
+      "key": "rail.spatial_velocity",
+      "title": "Velocidade espacial independente da quantidade",
+      "value_type": "object",
+      "related_base_ids": [
+        "MOT-003",
+        "MOT-018"
+      ],
+      "evidence_ids": [
+        "CN04",
+        "EM-HOME"
+      ],
+      "activation": "Quando a percepção de velocidade deve permanecer consistente após editar a coleção.",
+      "resolution_rule": "Resolver velocidade em CSS px por segundo e calcular duração a partir da extensão do ciclo. Definir exceções por largura ou preferência de movimento; a velocidade é decisão do novo projeto, não uma medição presumida das referências.",
+      "acceptance": "Adicionar ou remover itens altera a duração do ciclo sem alterar inadvertidamente sua velocidade espacial; a pausa continua disponível quando aplicável.",
+      "contribution": "Separa ritmo percebido de número de itens e duração total.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-018",
+      "group_code": "RAIL",
+      "owner": "Interação + engenharia + composição",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Trilhos contínuos",
+      "key": "rail.resize_phase_preservation",
+      "title": "Preservação de fase ao redimensionar",
+      "value_type": "object",
+      "related_base_ids": [
+        "MOT-013",
+        "MOT-018",
+        "RSP-027"
+      ],
+      "evidence_ids": [
+        "CN04",
+        "EM-HOME"
+      ],
+      "activation": "Quando a faixa muda de largura durante a execução.",
+      "resolution_rule": "Guardar item de referência visível e deslocamento relativo antes de recalcular o ciclo. Reposicionar as cópias a partir dessa identidade, definindo o tratamento quando o item for removido e durante carregamento de fonte.",
+      "acceptance": "Cruzar um breakpoint e voltar não reinicia todas as faixas no primeiro item nem provoca um salto incompatível com a regra escolhida.",
+      "contribution": "Adiciona continuidade de identidade durante mudanças do ciclo, além de verificar apenas sua emenda.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-019",
+      "group_code": "RAIL",
+      "owner": "Interação + engenharia + composição",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Trilhos contínuos",
+      "key": "rail.lane_phase_relationship",
+      "title": "Relação de fase entre faixas",
+      "value_type": "object[]",
+      "related_base_ids": [
+        "MOT-009",
+        "COM-019",
+        "MOT-018",
+        "MOT-020",
+        "CMP-024"
+      ],
+      "evidence_ids": [
+        "CN04",
+        "EM-HOME"
+      ],
+      "activation": "Quando duas ou mais linhas contínuas fazem parte da mesma composição.",
+      "resolution_rule": "Definir por linha direção, velocidade relativa, offset inicial e quantidade de itens. Registrar se as linhas precisam se alinhar em algum instante ou permanecer desencontradas; cada linha mantém sua própria cobertura do viewport.",
+      "acceptance": "As linhas respeitam a relação planejada depois de pausa e retomada; não surgem colunas sincronizadas por acaso quando a intenção é distribuição alternada.",
+      "contribution": "Acrescenta um contrato entre loops independentes, em vez de especificar cada um isoladamente.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-020",
+      "group_code": "RAIL",
+      "owner": "Interação + engenharia + composição",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Trilhos contínuos",
+      "key": "rail.edge_occlusion_owner",
+      "title": "Propriedade do esmaecimento nas bordas",
+      "value_type": "object",
+      "related_base_ids": [
+        "SUP-017",
+        "SUP-018",
+        "COR-020"
+      ],
+      "evidence_ids": [
+        "CN04"
+      ],
+      "activation": "Quando itens de uma faixa desaparecem gradualmente nas laterais.",
+      "resolution_rule": "Atribuir máscara à camada móvel ou sobreposição à superfície correta, com extensão proporcional e mínimo de conteúdo plenamente legível. Separar essa camada do foco e dos controles; resolver variante sobre cada fundo.",
+      "acceptance": "Ao trocar a superfície, o recorte não deixa uma faixa de outra cor; o item ativo e seu foco não desaparecem sob a máscara.",
+      "contribution": "Especializa clipping em trilhos com desaparecimento gradual e independência entre conteúdo e controles.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-021",
+      "group_code": "RAIL",
+      "owner": "Interação + engenharia + composição",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Vídeo e mídia incorporada",
+      "key": "media.preview_scheduler",
+      "title": "Agendamento de prévias em vídeo",
+      "value_type": "scheduler_policy",
+      "related_base_ids": [
+        "MOT-020",
+        "MOT-032",
+        "ENG-027",
+        "ENG-035"
+      ],
+      "evidence_ids": [
+        "SS-O05"
+      ],
+      "activation": "muitas miniaturas em vídeo, como SS-O05.",
+      "resolution_rule": "máximo de vídeos concorrentes, prioridade do item ativo e próximo, limiares de preparação/reprodução, pausa fora da zona e retomada após ocultação de aba.",
+      "acceptance": "a coleção respeita o orçamento escolhido ao rolar rapidamente; um player iniciado pelo usuário tem prioridade sobre previews; itens distantes não continuam trabalho desnecessário.",
+      "contribution": "arbitragem entre várias mídias concorrentes; a base define comportamento de uma mídia e pausa fora da tela.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-022",
+      "group_code": "MEDIA",
+      "owner": "Mídia + engenharia + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Vídeo e mídia incorporada",
+      "key": "media.hydration_state_semantics",
+      "title": "Estados de preparação de mídia",
+      "value_type": "state_graph",
+      "related_base_ids": [
+        "MID-037",
+        "MID-042",
+        "ENG-013",
+        "VAL-025"
+      ],
+      "evidence_ids": [
+        "SS-O05",
+        "SS-O06"
+      ],
+      "activation": "fonte de mídia atribuída apenas perto da viewport, como SS-O05/06.",
+      "resolution_rule": "distinguir não solicitada, preparando, pronta, bloqueada por autoplay, falhou e interrompida; poster e mensagem apropriados a cada estado.",
+      "acceptance": "uma mídia ainda não solicitada não anuncia falha; atraso não gera salto de geometria; erro só aparece após condição de falha comprovada e mantém ação útil.",
+      "contribution": "semântica específica de carregamento preguiçoso e captura; impede classificar placeholder como falha real.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-023",
+      "group_code": "MEDIA",
+      "owner": "Mídia + engenharia + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Vídeo e mídia incorporada",
+      "key": "media.preview_detail_handoff",
+      "title": "Transferência da prévia para o detalhe",
+      "value_type": "state_contract",
+      "related_base_ids": [
+        "MID-040",
+        "MID-041",
+        "MOT-032",
+        "MOT-036",
+        "ENG-027"
+      ],
+      "evidence_ids": [
+        "SS-O05",
+        "SS-O12"
+      ],
+      "activation": "preview silencioso na listagem e player controlável no drawer, como SS-O05/12.",
+      "resolution_rule": "identidade do ativo, tempo inicial ou continuidade, pausa do preview de origem, estado do som, controles e retorno ao fechar.",
+      "acceptance": "abrir detalhe não cria reprodução duplicada nem áudio inesperado; fechar libera recursos e devolve a coleção a um estado documentado.",
+      "contribution": "transferência de uma mídia entre contextos, além de configurar um player isolado.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-024",
+      "group_code": "MEDIA",
+      "owner": "Mídia + engenharia + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Vídeo e mídia incorporada",
+      "key": "carousel.media_control_arbitration",
+      "title": "Arbitragem de controles de mídia no carrossel",
+      "value_type": "input_map",
+      "related_base_ids": [
+        "CTL-029",
+        "MID-041",
+        "MOT-028",
+        "RSP-031",
+        "VAL-018"
+      ],
+      "evidence_ids": [
+        "SS-O12"
+      ],
+      "activation": "carrossel contém players com botões/áudio/progresso, como SS-O12.",
+      "resolution_rule": "gestos reservados para arrastar coleção, seek do player, botão de play, scroll vertical e navegação por teclado; prioridade e limiar de cada gesto.",
+      "acceptance": "arrastar o progresso não muda de slide; scroll vertical não é capturado pelo trilho; mudar de slide respeita a política de reprodução e foco.",
+      "contribution": "conflito entre controles aninhados. O player foi visto; essa matriz de gestos não foi executada na referência.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-025",
+      "group_code": "MEDIA",
+      "owner": "Mídia + engenharia + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Vídeo e mídia incorporada",
+      "key": "media.nested_action_ownership",
+      "title": "Responsabilidade dos eventos entre mídia e link",
+      "value_type": "map",
+      "related_base_ids": [
+        "MID-041",
+        "CMP-004",
+        "CTL-002",
+        "ENG-028"
+      ],
+      "evidence_ids": [
+        "LL-HOME"
+      ],
+      "activation": "Quando mídia interativa aparece dentro da área visual de uma peça que também permite navegar.",
+      "resolution_rule": "Definir quem recebe clique, toque, foco e eventos do player. Separar semanticamente as ações de mídia e navegação, ainda que compartilhem a mesma composição visual.",
+      "acceptance": "Pausar ou reproduzir não navega para o caso. Ativar a área de navegação leva ao destino e a estrutura não cria controles interativos aninhados ou focos ambíguos.",
+      "contribution": "Resolve conflito entre controles funcionais sobrepostos a cards navegáveis, além de especificar quais controles o vídeo oferece.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-026",
+      "group_code": "MEDIA",
+      "owner": "Mídia + engenharia + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Vídeo e mídia incorporada",
+      "key": "media.pause_intent_precedence",
+      "title": "Prioridade da pausa solicitada pela pessoa",
+      "value_type": "priority_graph",
+      "related_base_ids": [
+        "MOT-019",
+        "MOT-020",
+        "MID-041"
+      ],
+      "evidence_ids": [
+        "LL-HOME"
+      ],
+      "activation": "Quando a mídia pausa por visibilidade e também possui pausa manual.",
+      "resolution_rule": "Separar pausa por invisibilidade de pausa pedida pela pessoa. A retomada automática pode remover apenas a causa de invisibilidade e deve conservar a intenção manual até uma ação explícita de reprodução.",
+      "acceptance": "Pausar, sair da viewport e reentrar não apaga a decisão manual. Uma mídia que só foi suspensa por invisibilidade segue a política automática contratada.",
+      "contribution": "Combina controle persistente do usuário e suspensão fora da tela com prioridade explícita entre causas. O retorno após pausa é teste proposto, não executado na referência.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-027",
+      "group_code": "MEDIA",
+      "owner": "Mídia + engenharia + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Vídeo e mídia incorporada",
+      "key": "embed.inner_outer_geometry",
+      "title": "Contrato de geometria entre iframe e player",
+      "value_type": "object",
+      "related_base_ids": [
+        "RSP-017",
+        "MID-041",
+        "SUP-018"
+      ],
+      "evidence_ids": [
+        "EM-REEL"
+      ],
+      "activation": "Quando um vídeo ou componente incorporado contém sua própria interface.",
+      "resolution_rule": "especificar proporção exterior, altura do documento incorporado, faixa de controles e responsável pela rolagem. Definir como a altura chega ao hospedeiro, quando o provedor permite, ou escolher uma proporção que comporte o player sem rolagem interna acidental.",
+      "acceptance": "iniciar reprodução, exibir controles e redimensionar; nenhum controle depende de rolar um segundo documento apenas para caber no espaço destinado ao vídeo. A rolagem da página continua previsível junto ao embed.\n",
+      "contribution": "Atribui a propriedade da altura e da rolagem entre documento hospedeiro e conteúdo incorporado.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-028",
+      "group_code": "MEDIA",
+      "owner": "Mídia + engenharia + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Portfólio, prova e exploração",
+      "key": "case.scroll_binding",
+      "title": "Vínculo entre case e posição de rolagem",
+      "value_type": "binding_map",
+      "related_base_ids": [
+        "COM-017",
+        "CMP-004",
+        "CMP-013",
+        "MOT-011",
+        "MOT-014"
+      ],
+      "evidence_ids": [
+        "SS-O04"
+      ],
+      "activation": "metadados sticky acompanhando mídia em fluxo, como SS-O04.",
+      "resolution_rule": "IDs dos pares, região de ativação, regra de desempate quando duas mídias estão visíveis, conteúdo de cada estado e posição de saída do sticky.",
+      "acceptance": "percorrer a coleção para frente e para trás nunca associa vídeo de um cliente a métricas de outro; saltar várias telas seleciona o case realmente visível.",
+      "contribution": "integridade transacional entre dois fluxos de layout que apresentam um mesmo registro.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-029",
+      "group_code": "WORK",
+      "owner": "Conteúdo + componentes + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Portfólio, prova e exploração",
+      "key": "case.activation_hysteresis",
+      "title": "Estabilidade da ativação entre cases",
+      "value_type": "object",
+      "related_base_ids": [
+        "MOT-011",
+        "MOT-013",
+        "MOT-014",
+        "ENG-018"
+      ],
+      "evidence_ids": [
+        "SS-O04",
+        "SS-O05"
+      ],
+      "activation": "fronteiras de case em SS-O04/05; o algoritmo original não foi medido.",
+      "resolution_rule": "limiar de entrada e saída, precedência por direção, tolerância à oscilação e atualização indivisível de logo/título/resumo/métricas.",
+      "acceptance": "movimentos curtos de rolagem na fronteira não fazem o painel piscar; rolagem reversa dá resultado previsível e preserva um único case ativo.",
+      "contribution": "estabilidade de um seletor espacial, em vez de duração/easing genéricos.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-030",
+      "group_code": "WORK",
+      "owner": "Conteúdo + componentes + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Portfólio, prova e exploração",
+      "key": "portfolio.production_spectrum",
+      "title": "Classificação pelo regime de produção",
+      "value_type": "multidimensional_taxonomy",
+      "related_base_ids": [
+        "ART-007",
+        "ART-024",
+        "CTL-024",
+        "CMP-024",
+        "ENG-023"
+      ],
+      "evidence_ids": [
+        "SS-O14",
+        "SS-O17"
+      ],
+      "activation": "o portfólio distingue produção mais espontânea e mais produzida, como SS-O14/17.",
+      "resolution_rule": "termos do eixo, pertencimento múltiplo, explicação curta, relação com objetivo/canal e independência em relação à qualidade ou ao resultado.",
+      "acceptance": "trabalho híbrido aparece em ambas as seleções pertinentes; a interface não sugere automaticamente que maior produção garante melhor resultado comercial.",
+      "contribution": "classificação por regime de produção, separada de setor/cliente e de juízo de qualidade.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-031",
+      "group_code": "WORK",
+      "owner": "Conteúdo + componentes + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Portfólio, prova e exploração",
+      "key": "collection.count_scope",
+      "title": "Semântica do contador de coleção",
+      "value_type": "object",
+      "related_base_ids": [
+        "CMP-024",
+        "CTL-024",
+        "ENG-023",
+        "MOT-031"
+      ],
+      "evidence_ids": [
+        "SS-O14"
+      ],
+      "activation": "contador junto ao título após filtro, como SS-O14.",
+      "resolution_rule": "se o número significa total do acervo, total filtrado, itens carregados ou itens visíveis; atribuir rótulo e fonte correspondente.",
+      "acceptance": "filtrar e limpar mantém o significado declarado; total de acervo pode permanecer fixo se identificado, enquanto contador de resultados acompanha a seleção.",
+      "contribution": "semântica e relação visual dos contadores editoriais, além de renderizar o valor.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-032",
+      "group_code": "WORK",
+      "owner": "Conteúdo + componentes + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Portfólio, prova e exploração",
+      "key": "proof.entity_binding",
+      "title": "Vínculo entre entidades da prova",
+      "value_type": "entity_graph",
+      "related_base_ids": [
+        "CMP-003",
+        "CMP-004",
+        "CMP-011",
+        "CMP-012",
+        "CMP-013",
+        "VAL-032"
+      ],
+      "evidence_ids": [
+        "SS-O04",
+        "SS-O10",
+        "SS-O12"
+      ],
+      "activation": "o mesmo cliente reaparece em logos, cases, métricas, vídeos e relatos, como SS-O04/10/12.",
+      "resolution_rule": "IDs de organização, pessoa, projeto, ativo e métrica; registrar vínculo de cada prova e se ela é sobre aquele projeto ou sobre a relação geral com o cliente.",
+      "acceptance": "nenhum depoimento migra para case sem vínculo; alterações de dados refletem em todas as aparições; o layout não dá a entender que número de um projeto pertence a outro.",
+      "contribution": "consistência referencial entre diferentes módulos de prova, além de seus schemas individuais.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-033",
+      "group_code": "WORK",
+      "owner": "Conteúdo + componentes + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Portfólio, prova e exploração",
+      "key": "cursor.context_lifecycle",
+      "title": "Ciclo do cursor contextual",
+      "value_type": "state_graph",
+      "related_base_ids": [
+        "MOT-029",
+        "MOT-036",
+        "CPY-020",
+        "CTL-026"
+      ],
+      "evidence_ids": [
+        "SS-O07",
+        "SS-O12"
+      ],
+      "activation": "rótulo de ação que acompanha ponteiro em cards e pode sobreviver à navegação, como SS-O07/12.",
+      "resolution_rule": "superfície elegível, texto por ação, entrada/saída, limpeza ao abrir overlay/trocar rota e exceções sobre controles de vídeo, texto selecionável e botões.",
+      "acceptance": "o rótulo pertence sempre ao alvo sob o ponteiro; não promete abrir projeto quando o ponteiro está sobre play; transição de rota não preserva indicação obsoleta.",
+      "contribution": "ciclo de vida de um cursor contextual compartilhado por páginas e overlays.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-034",
+      "group_code": "WORK",
+      "owner": "Conteúdo + componentes + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Portfólio, prova e exploração",
+      "key": "portfolio.slot_recipe",
+      "title": "Receita de posições editoriais da coleção",
+      "value_type": "object[]",
+      "related_base_ids": [
+        "COM-019",
+        "CMP-024",
+        "RSP-006"
+      ],
+      "evidence_ids": [
+        "LL-HOME"
+      ],
+      "activation": "Quando uma coleção alterna proporções, larguras e deslocamentos para dar papéis diferentes aos seus itens.",
+      "resolution_rule": "Nomear slots editoriais e relacionar span, offset, proporção de capa e posição da descrição. Associar registros ao papel compositivo por dados e definir a recomposição quando um item entra, sai ou não possui mídia compatível.",
+      "acceptance": "Inserir ou remover um projeto não transfere acidentalmente sua forma ao próximo por posição ordinal. A coleção mantém relações deliberadas e cada mídia ocupa um slot compatível.",
+      "contribution": "Transforma assimetria genérica em receita editável e resistente à atualização de conteúdo.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-035",
+      "group_code": "WORK",
+      "owner": "Conteúdo + componentes + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Portfólio, prova e exploração",
+      "key": "portfolio.destination_intent",
+      "title": "Tipo de destino da peça de portfólio",
+      "value_type": "enum_with_target",
+      "related_base_ids": [
+        "CMP-004",
+        "ENG-006",
+        "VAL-012"
+      ],
+      "evidence_ids": [
+        "LL-HOME"
+      ],
+      "activation": "Quando a coleção mistura estudos internos, produtos externos, experimentos ou ações de contato.",
+      "resolution_rule": "Distinguir o tipo de destino e gerar rótulo, URL e comportamento de abertura a partir dele. Declarar abertura em nova aba quando aplicável e evitar um mesmo rótulo que prometa experiências incompatíveis.",
+      "acceptance": "A promessa do link corresponde ao destino real. O visitante distingue leitura de caso e visita a produto externo, e a abertura de nova aba é comunicada conforme o contrato.",
+      "contribution": "Especializa o destino do card como intenção navegável tipada, preservando consistência entre mensagem e comportamento.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-036",
+      "group_code": "WORK",
+      "owner": "Conteúdo + componentes + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Portfólio, prova e exploração",
+      "key": "project_preview.row_binding",
+      "title": "Vínculo entre linha ativa e preview",
+      "value_type": "object",
+      "related_base_ids": [
+        "CMP-004",
+        "MOT-022",
+        "RSP-024"
+      ],
+      "evidence_ids": [
+        "SB-PROJECTS"
+      ],
+      "activation": "Quando uma lista textual revela uma prévia de projeto por hover ou foco.",
+      "resolution_rule": "linha ativa, imagem exibida e destino compartilham um identificador. Trocar rapidamente entre linhas cancela a carga ou transição anterior sem deixar imagem de outro projeto. O preview nunca é a única identificação da linha.",
+      "acceptance": "passar entre três itens rapidamente e retornar não troca imagens; foco de teclado e alternativa de toque permitem examinar o projeto correto.\n",
+      "contribution": "Sincroniza identidade da linha, imagem e destino e cancela transições antigas após mudança rápida.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-037",
+      "group_code": "WORK",
+      "owner": "Conteúdo + componentes + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Portfólio, prova e exploração",
+      "key": "project_preview.collision_policy",
+      "title": "Política de colisão da imagem flutuante",
+      "value_type": "object",
+      "related_base_ids": [
+        "MOT-005",
+        "SUP-018",
+        "RSP-034"
+      ],
+      "evidence_ids": [
+        "SB-PROJECTS"
+      ],
+      "activation": "Quando a prévia flutua sobre uma lista ou acompanha o ponteiro.",
+      "resolution_rule": "declarar referência de posicionamento, afastamento do ponteiro, ângulo, limites da viewport e regiões que o preview não pode cobrir. Definir lado alternativo ou posição fixa quando não houver espaço.",
+      "acceptance": "nas primeiras e últimas linhas, perto das bordas e com título longo, o preview não sai da tela nem bloqueia a navegação; a área clicável da linha permanece estável.\n",
+      "contribution": "Define alternativas de posicionamento nas bordas e impede que a prévia bloqueie a própria lista.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-038",
+      "group_code": "WORK",
+      "owner": "Conteúdo + componentes + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Portfólio, prova e exploração",
+      "key": "testimonial.emphasis_map",
+      "title": "Mapa de ênfases do depoimento",
+      "value_type": "text ranges",
+      "related_base_ids": [
+        "CMP-011",
+        "CMP-012",
+        "CON-010"
+      ],
+      "evidence_ids": [
+        "EM-REVIEWS"
+      ],
+      "activation": "Quando trechos de um depoimento recebem destaque visual.",
+      "resolution_rule": "guardar ênfases como referências ao texto aprovado e revisar se a leitura apenas dos trechos enfatizados mantém o sentido original. Alterar o relato exige revalidar os intervalos e sua atribuição.",
+      "acceptance": "relato integral e leitura dos destaques comunicam a mesma avaliação; nenhum destaque combina trechos que produzam um resultado ou promessa inexistente na fonte.\n",
+      "contribution": "Guarda intervalos de ênfase vinculados à fonte e verifica se sua leitura isolada mantém a alegação original.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-039",
+      "group_code": "WORK",
+      "owner": "Conteúdo + componentes + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Painéis, transições e navegação",
+      "key": "detail.query_state_contract",
+      "title": "Detalhe endereçado por parâmetro de URL",
+      "value_type": "object",
+      "related_base_ids": [
+        "CTL-026",
+        "ENG-007",
+        "ENG-008",
+        "ENG-022"
+      ],
+      "evidence_ids": [
+        "SS-O12"
+      ],
+      "activation": "detalhe lateral endereçado por `?project=...`, como SS-O12.",
+      "resolution_rule": "campo e valores válidos, lookup do projeto, abertura direta, fechamento, histórico, query inválida e preservação do contexto da coleção.",
+      "acceptance": "entrada pela home, entrada direta, reload, fechar, Back e Forward produzem os estados especificados; valor desconhecido recupera listagem sem overlay vazio.",
+      "contribution": "rota e overlay são o mesmo estado navegável. Nesta pesquisa só entrada pela home e fechamento foram executados; demais itens são critérios futuros.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-040",
+      "group_code": "NAV",
+      "owner": "Engenharia + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Painéis, transições e navegação",
+      "key": "overlay.inactive_panel_exclusion",
+      "title": "Exclusão dos painéis inativos",
+      "value_type": "exclusion_policy",
+      "related_base_ids": [
+        "CTL-026",
+        "MOT-026",
+        "ENG-028",
+        "VAL-017",
+        "VAL-030"
+      ],
+      "evidence_ids": [
+        "SS-O13"
+      ],
+      "activation": "drawers pré-renderizados e retirados do campo visual por transformações, como SS-O13.",
+      "resolution_rule": "painel ativo, exclusão de foco/acessibilidade dos demais, inert/hidden conforme implementação, restauração do foco e momento de desligamento durante transição.",
+      "acceptance": "navegar por controles encontra somente o drawer ativo; painéis fora da viewport não acrescentam botões repetidos; fechar restaura a sequência da página.",
+      "contribution": "verifica a diferença entre invisibilidade geométrica e desativação semântica em uma coleção de painéis.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-041",
+      "group_code": "NAV",
+      "owner": "Engenharia + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Painéis, transições e navegação",
+      "key": "overlay.scroll_ownership",
+      "title": "Propriedade da rolagem em painéis",
+      "value_type": "state_map",
+      "related_base_ids": [
+        "CTL-026",
+        "RSP-028",
+        "RSP-034",
+        "ENG-008"
+      ],
+      "evidence_ids": [
+        "SS-O12",
+        "SS-O13"
+      ],
+      "activation": "página de fundo e drawer alto, como SS-O12/13.",
+      "resolution_rule": "dono da rolagem por estado, altura máxima do painel, posição do fechamento, passagem de roda/toque nos limites e restauração do scroll da página.",
+      "acceptance": "abrir trava somente a região que deve ficar estática; chegar ao fim do painel não move involuntariamente a página; fechar restaura acesso ao conteúdo e posição anterior.",
+      "contribution": "coordenação entre duas áreas roláveis, não apenas largura/altura de um modal.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-042",
+      "group_code": "NAV",
+      "owner": "Engenharia + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Painéis, transições e navegação",
+      "key": "reader.section_index_activation",
+      "title": "Ativação do índice de leitura",
+      "value_type": "state_machine",
+      "related_base_ids": [
+        "CTL-012",
+        "RSP-021",
+        "MOT-014"
+      ],
+      "evidence_ids": [
+        "LL-CASE"
+      ],
+      "activation": "Quando um artigo ou estudo de caso longo apresenta índice que acompanha a seção visível.",
+      "resolution_rule": "Definir quando o índice entra, qual condição torna uma seção atual e como evitar alternância instável nas fronteiras. Coordenar seleção por clique, rolagem manual, cabeçalho fixo e expansão de conteúdo.",
+      "acceptance": "Descer, subir, clicar uma âncora e expandir conteúdo preserva um único item atual ligado à seção contratada. O estado acessível atual acompanha a seleção visual.",
+      "contribution": "Acrescenta um algoritmo explícito de seção corrente ao tratamento geral de navegação e deslocamento das âncoras.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-043",
+      "group_code": "NAV",
+      "owner": "Engenharia + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Painéis, transições e navegação",
+      "key": "transition.route_content_commit",
+      "title": "Conclusão consistente da troca de rota",
+      "value_type": "readiness_condition",
+      "related_base_ids": [
+        "ENG-005",
+        "MOT-026",
+        "VAL-029"
+      ],
+      "evidence_ids": [
+        "LL-HOME",
+        "LL-STABILITY",
+        "LL-CASE"
+      ],
+      "activation": "Quando uma navegação troca URL ou título antes de terminar a transição visual ou resolver o locale.",
+      "resolution_rule": "Definir um identificador de conteúdo associado à rota e ao idioma que sinalize o término da troca. Evidência e automação só tratam o destino como pronto quando URL, conteúdo e locale concordam.",
+      "acceptance": "Uma mudança precoce do título não valida a transição. O teste identifica o conteúdo final correto antes de medir ou acionar seus controles, inclusive após redirecionamento de idioma.",
+      "contribution": "Acrescenta consistência entre endereço, documento e locale à estabilização de captura, evitando operar no DOM da página anterior.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-044",
+      "group_code": "NAV",
+      "owner": "Engenharia + interação",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Demonstração de decisões e processo",
+      "key": "decision_demo.artifact_identity",
+      "title": "Identidade do artefato transformado",
+      "value_type": "object",
+      "related_base_ids": [
+        "CMP-025",
+        "NAR-004",
+        "MOT-002"
+      ],
+      "evidence_ids": [
+        "SB-MANIFEST"
+      ],
+      "activation": "Quando a página demonstra processo por transformações visuais sucessivas.",
+      "resolution_rule": "preservar identidade do artefato demonstrado ao longo de todas as fases. A transformação deve mostrar o efeito das decisões sobre o mesmo conteúdo, com entrada, intermediários e saída definidos. Não trocar por peças sem relação a cada etapa.",
+      "acceptance": "o observador consegue relacionar a primeira e a última versão e apontar o que mudou; comparar fases revela decisões distintas sobre um mesmo objeto.\n",
+      "contribution": "Mantém um artefato único entre fases para mostrar o efeito causal das escolhas.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-045",
+      "group_code": "STORY",
+      "owner": "Direção de arte + narrativa + engenharia",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Demonstração de decisões e processo",
+      "key": "decision_demo.phase_contract",
+      "title": "Contrato de fases e propriedades dependentes",
+      "value_type": "object[]",
+      "related_base_ids": [
+        "MOT-002",
+        "MOT-011",
+        "TIP-012"
+      ],
+      "evidence_ids": [
+        "SB-MANIFEST"
+      ],
+      "activation": "Quando propriedades de um artefato são transformadas por etapas.",
+      "resolution_rule": "cada fase declara propriedade principal, valores de entrada/saída, intervalo de progresso, propriedades dependentes e estado que permanece consolidado. Quando várias propriedades mudam juntas, registrar essa dependência.",
+      "acceptance": "fases sucessivas não desfazem mudanças anteriores sem intenção; avançar lentamente, saltar e voltar produz a mesma versão do artefato para o mesmo progresso.\n",
+      "contribution": "Modela consolidação, propriedade principal e dependências por intervalo de progresso.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-046",
+      "group_code": "STORY",
+      "owner": "Direção de arte + narrativa + engenharia",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Demonstração de decisões e processo",
+      "key": "decision_demo.inspector_binding",
+      "title": "Vínculo entre inspector e resultado",
+      "value_type": "object",
+      "related_base_ids": [
+        "CMP-025",
+        "ENG-002",
+        "VAL-032"
+      ],
+      "evidence_ids": [
+        "SB-MANIFEST"
+      ],
+      "activation": "Quando uma demonstração exibe painel de propriedades ao lado da amostra.",
+      "resolution_rule": "o painel usa o mesmo estado que gera o CSS ou desenho da amostra. Não escrever valores decorativos independentes. Definir unidade, arredondamento de exibição e propriedade em foco.",
+      "acceptance": "amostrar início, meio e fim; valor exibido, propriedade destacada e resultado computado coincidem dentro da precisão declarada. O painel distingue valor do componente de rótulo fictício do editor.\n",
+      "contribution": "Impede valores de CSS meramente decorativos ao derivar painel e renderização do mesmo estado.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-047",
+      "group_code": "STORY",
+      "owner": "Direção de arte + narrativa + engenharia",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Demonstração de decisões e processo",
+      "key": "decision_demo.selection_geometry",
+      "title": "Geometria de seleção e dimensão exibida",
+      "value_type": "object",
+      "related_base_ids": [
+        "SUP-017",
+        "MID-031",
+        "VAL-030"
+      ],
+      "evidence_ids": [
+        "SB-MANIFEST"
+      ],
+      "activation": "Quando o componente simula caixa de seleção, alças ou medidas de editor.",
+      "resolution_rule": "caixa, alças e etiqueta de dimensão derivam da caixa realmente renderizada, incluindo quebra de linha, transformações e escala do artboard. Escolher explicitamente se a medida é local, de layout ou da tela.",
+      "acceptance": "mudar texto, fonte ou largura move caixa e alças para os novos limites; etiqueta e convenção de unidade continuam corretas; a moldura não atravessa texto ou cobre controles.\n",
+      "contribution": "Define o sistema de coordenadas e vincula caixa e medidas ao objeto efetivamente renderizado.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-048",
+      "group_code": "STORY",
+      "owner": "Direção de arte + narrativa + engenharia",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Demonstração de decisões e processo",
+      "key": "decision_demo.scroll_allocation",
+      "title": "Distribuição da rolagem entre fases e saída",
+      "value_type": "object",
+      "related_base_ids": [
+        "MOT-011",
+        "MOT-014",
+        "RSP-019",
+        "RSP-028"
+      ],
+      "evidence_ids": [
+        "SB-MANIFEST"
+      ],
+      "activation": "Quando uma demonstração permanece pinada durante várias telas de rolagem.",
+      "resolution_rule": "separar distância usada para entrar, compreender cada fase, consolidar o resultado e liberar o palco. Derivar a duração espacial da complexidade da demonstração, não do desejo de alongar a página. Registrar saída e alternativa para telas baixas.",
+      "acceptance": "a última fase tem espaço para leitura, o usuário deixa o palco por rolagem normal e retornar restaura uma fase válida; baixa altura não cria um objeto maior que a área útil sem saída.\n",
+      "contribution": "Separa entrada, compreensão das fases, leitura final e liberação do palco.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-049",
+      "group_code": "STORY",
+      "owner": "Direção de arte + narrativa + engenharia",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Demonstração de decisões e processo",
+      "key": "scripted_actor.track",
+      "title": "Roteiro dos cursores dramatizados",
+      "value_type": "object[]",
+      "related_base_ids": [
+        "MOT-029",
+        "CMP-025",
+        "ART-008"
+      ],
+      "evidence_ids": [
+        "SB-TEAM"
+      ],
+      "activation": "Quando cursores fictícios ou atores gráficos encenam uma produção.",
+      "resolution_rule": "separar cursores dramatizados do ponteiro real. Cada ator tem identidade, papel, cor, percurso, alvos e ordem de ações no roteiro. Atores não podem parecer usuários conectados ao vivo se são animação.",
+      "acceptance": "mover o ponteiro real não quebra a encenação; cada cursor dramatizado mantém identidade e não intercepta clique, seleção, foco ou leitura do visitante.\n",
+      "contribution": "Distingue atores programados do ponteiro real e especifica papéis, percursos e alvos.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-050",
+      "group_code": "STORY",
+      "owner": "Direção de arte + narrativa + engenharia",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Demonstração de decisões e processo",
+      "key": "scripted_actor.cue_budget",
+      "title": "Orçamento e prioridade de falas contextuais",
+      "value_type": "object",
+      "related_base_ids": [
+        "CTL-021",
+        "CTL-030",
+        "MOT-009"
+      ],
+      "evidence_ids": [
+        "SB-TEAM",
+        "SB-CONTACT"
+      ],
+      "activation": "Quando atores gráficos apresentam falas e instruções durante a experiência.",
+      "resolution_rule": "falas dos atores apontam a uma ação ou detalhe específico, com limite de simultaneidade, ordem, duração de leitura e política para esconder quando a pessoa edita. Diferenciar ajuda dramatizada de atendimento real.",
+      "acceptance": "falas não cobrem o campo ativo, não surgem como respostas enviadas por pessoas e não são a única fonte de uma instrução necessária.\n",
+      "contribution": "Impede que falas simultâneas ou persistentes encubram campos e pareçam atendimento real.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-051",
+      "group_code": "STORY",
+      "owner": "Direção de arte + narrativa + engenharia",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Demonstração de decisões e processo",
+      "key": "process_path.milestone_binding",
+      "title": "Vínculo entre marcos e progresso do caminho",
+      "value_type": "object",
+      "related_base_ids": [
+        "CMP-009",
+        "MID-031",
+        "MOT-011"
+      ],
+      "evidence_ids": [
+        "SB-PROCESS"
+      ],
+      "activation": "Quando etapas de um processo são distribuídas por uma trajetória desenhada.",
+      "resolution_rule": "vincular etapas a pontos normalizados de uma trajetória e relacionar progresso narrativo, traço preenchido e destaque do nó. A distância entre nós pode variar pelo conteúdo; não assumir distribuição uniforme.",
+      "acceptance": "a etapa iluminada corresponde à posição do indicador no caminho; alterações na quantidade de etapas atualizam trajeto, numeração e conteúdo sem segmentos órfãos.\n",
+      "contribution": "Relaciona cada etapa a posição normalizada do caminho e ao avanço do traço.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-052",
+      "group_code": "STORY",
+      "owner": "Direção de arte + narrativa + engenharia",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Demonstração de decisões e processo",
+      "key": "process_path.label_corridors",
+      "title": "Corredores para textos ao longo da trajetória",
+      "value_type": "region[]",
+      "related_base_ids": [
+        "COM-019",
+        "MID-018",
+        "RSP-006"
+      ],
+      "evidence_ids": [
+        "SB-PROCESS"
+      ],
+      "activation": "Quando textos, prazos e nós dividem a composição com uma linha curva.",
+      "resolution_rule": "reservar corredores para título, descrição e prazo de cada marco, além da trajetória. Resolver alternância de lados por espaço real e recompor a trajetória em telas estreitas, em vez de apenas reduzir a versão larga.",
+      "acceptance": "título e descrição extensos não interceptam a linha ou outros nós; a ordem dos marcos segue a leitura do DOM mesmo se alternar visualmente entre lados.\n",
+      "contribution": "Reserva espaço por marco e recompõe o percurso conforme largura e comprimento dos textos.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-053",
+      "group_code": "STORY",
+      "owner": "Direção de arte + narrativa + engenharia",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Comparações, anotações e regras demonstráveis",
+      "key": "comparison.shared_trial_contract",
+      "title": "Condições compartilhadas do ensaio comparativo",
+      "value_type": "object",
+      "related_base_ids": [
+        "CMP-006",
+        "CMP-025",
+        "DEM-020"
+      ],
+      "evidence_ids": [
+        "LL-STABILITY"
+      ],
+      "activation": "Quando duas ou mais variantes interativas demonstram a consequência de uma decisão.",
+      "resolution_rule": "Definir fixture, estado inicial, relógio, atraso e intervenção variada para todas as versões. Coordenar o início por uma mesma execução e declarar qualquer diferença adicional além da variável que se pretende comparar.",
+      "acceptance": "Um replay inicia o par nas mesmas condições e permite atribuir a diferença observada à intervenção declarada; a comparação não muda simultaneamente dados, atraso e geometria sem explicar essas diferenças.",
+      "contribution": "Acrescenta controle de variáveis e sincronização temporal à apresentação geral de antes e depois ou de demonstração.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-054",
+      "group_code": "DEMO",
+      "owner": "Engenharia + conteúdo + revisor",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Comparações, anotações e regras demonstráveis",
+      "key": "comparison.replay_cancellation",
+      "title": "Cancelamento e reinício do replay",
+      "value_type": "state_machine",
+      "related_base_ids": [
+        "DEM-020",
+        "ENG-018",
+        "MOT-013"
+      ],
+      "evidence_ids": [
+        "LL-STABILITY"
+      ],
+      "activation": "Quando uma demonstração ou comparação pode ser reiniciada antes de sua execução anterior terminar.",
+      "resolution_rule": "Cada replay invalida a execução anterior, cancela seus efeitos pendentes e restaura o estado inicial antes de disparar outra. Vincular callbacks e estados visuais à identidade da execução ativa.",
+      "acceptance": "Acionar replay durante o atraso não permite que callback antigo conclua uma versão enquanto a outra está reiniciando. Todas as variantes permanecem associadas ao mesmo ensaio ativo.",
+      "contribution": "Aplica concorrência de respostas à repetição coordenada de experimentos visuais. O ensaio com cliques rápidos é um teste proposto, não executado no site de referência.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-055",
+      "group_code": "DEMO",
+      "owner": "Engenharia + conteúdo + revisor",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Comparações, anotações e regras demonstráveis",
+      "key": "demo.timing_measurement_class",
+      "title": "Classificação da duração apresentada",
+      "value_type": "enum_with_unit",
+      "related_base_ids": [
+        "DEM-002",
+        "DEM-011",
+        "MOT-003",
+        "VAL-027"
+      ],
+      "evidence_ids": [
+        "LL-STABILITY"
+      ],
+      "activation": "Quando uma demonstração ou relatório expõe duração, atraso ou tempo de resposta.",
+      "resolution_rule": "Classificar cada duração como delay simulado, duração de animação, amostra medida ou resultado real da operação. Registrar unidade e procedência e preservar a classificação no componente e no relatório gerado pela skill.",
+      "acceptance": "Nenhum atraso definido para demonstração aparece como tempo de rede, desempenho real ou benchmark. Um leitor consegue distinguir os números ilustrativos dos medidos sem inferir pela aparência do gráfico.",
+      "contribution": "Acrescenta proveniência específica para grandezas temporais às regras gerais de dados demonstrativos e medição.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-056",
+      "group_code": "DEMO",
+      "owner": "Engenharia + conteúdo + revisor",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Comparações, anotações e regras demonstráveis",
+      "key": "demo.orthogonal_scenario_axes",
+      "title": "Eixos independentes de cenário",
+      "value_type": "matrix",
+      "related_base_ids": [
+        "VAL-006",
+        "DEM-022",
+        "COM-024"
+      ],
+      "evidence_ids": [
+        "LL-CASE",
+        "LL-STABILITY"
+      ],
+      "activation": "Quando a mesma demonstração varia conteúdo, estado semântico, idioma ou outras dimensões independentes.",
+      "resolution_rule": "Separar controles de cenário, como severidade, extensão textual e idioma, e registrar as combinações relevantes para geometria ou tarefa. A mudança de um eixo só altera outro quando essa dependência estiver declarada.",
+      "acceptance": "Selecionar uma severidade, ativar texto longo e mudar outro eixo conserva as escolhas independentes. Os cruzamentos que alteram geometria ou significado têm reprodução e resultado explícitos.",
+      "contribution": "Estende a cobertura de estados isolados para combinações entre eixos, permitindo encontrar falhas que não aparecem no estado padrão de cada variante.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-057",
+      "group_code": "DEMO",
+      "owner": "Engenharia + conteúdo + revisor",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Comparações, anotações e regras demonstráveis",
+      "key": "annotation.anchor_coordinate_space",
+      "title": "Coordenada da anotação sobre mídia",
+      "value_type": "object",
+      "related_base_ids": [
+        "MID-015",
+        "MID-017",
+        "CMP-021",
+        "RSP-016"
+      ],
+      "evidence_ids": [
+        "LL-CASE"
+      ],
+      "activation": "Quando uma imagem, screenshot ou ilustração possui hotspots ligados a detalhes visuais.",
+      "resolution_rule": "Registrar coordenada normalizada, imagem de referência, crop e transformação para cada hotspot. Resolver uma variante ou lista substituta quando o enquadramento elimina o detalhe anotado.",
+      "acceptance": "Redimensionar ou trocar o crop não desloca a anotação para outro detalhe. O alvo permanece identificável e a alternativa contratada aparece quando ele não cabe no recorte.",
+      "contribution": "Acrescenta um sistema de coordenadas e transformação para anotações, além da definição geral de ponto focal da mídia.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-058",
+      "group_code": "DEMO",
+      "owner": "Engenharia + conteúdo + revisor",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Comparações, anotações e regras demonstráveis",
+      "key": "annotation.marker_note_binding",
+      "title": "Vínculo entre marcador e explicação",
+      "value_type": "map",
+      "related_base_ids": [
+        "CTL-021",
+        "COR-024",
+        "ENG-028"
+      ],
+      "evidence_ids": [
+        "LL-CASE"
+      ],
+      "activation": "Quando hotspots, marcadores ou números em uma mídia correspondem a notas explicativas separadas.",
+      "resolution_rule": "Usar identidade única ligando marcador, nota e seleção, com associação programática e política para seleção exclusiva ou múltipla. Resolver a mesma explicação para mouse, toque e teclado.",
+      "acceptance": "Acionar um ponto ativa sua nota correspondente e não uma vizinha. O vínculo continua compreensível sem cor ou proximidade visual e a seleção respeita a cardinalidade declarada.",
+      "contribution": "Especifica a sincronização entre dois elementos visuais e sua relação acessível, que não está resolvida apenas pela aparência de seleção.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-059",
+      "group_code": "DEMO",
+      "owner": "Engenharia + conteúdo + revisor",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Comparações, anotações e regras demonstráveis",
+      "key": "docs.semantic_usage_boundary",
+      "title": "Fronteira semântica da regra de uso",
+      "value_type": "schema",
+      "related_base_ids": [
+        "COR-038",
+        "ENG-003",
+        "CMP-031",
+        "ORQ-013"
+      ],
+      "evidence_ids": [
+        "LL-CASE",
+        "LL-SYSTEMS",
+        "LL-AGENTS"
+      ],
+      "activation": "Quando tokens, componentes ou regras de composição serão reutilizados por pessoas ou agentes.",
+      "resolution_rule": "Guardar significado, usos permitidos, exclusões, combinações obrigatórias e exemplo renderizado apontando para a mesma definição. Conectar o critério de verificação ao contexto em que a regra vale.",
+      "acceptance": "Um agente identifica um contexto permitido e rejeita um contexto parecido mas semanticamente incompatível antes de reutilizar a peça. Documentação e exemplo não divergem da definição ativa.",
+      "contribution": "Acrescenta exemplos negativos e limites de aplicação ao contrato compartilhado, reduzindo reuso guiado apenas pela semelhança visual ou pelo nome do token.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-060",
+      "group_code": "DEMO",
+      "owner": "Engenharia + conteúdo + revisor",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Comparações, anotações e regras demonstráveis",
+      "key": "validation.cross_state_alignment_anchor",
+      "title": "Elemento vizinho como âncora entre estados",
+      "value_type": "object[]",
+      "related_base_ids": [
+        "SUP-031",
+        "CTL-008",
+        "MID-027",
+        "MOT-034"
+      ],
+      "evidence_ids": [
+        "LL-STABILITY"
+      ],
+      "activation": "Quando carregamento ou atualização de um componente pode deslocar uma ação ou informação vizinha.",
+      "resolution_rule": "Identificar o alvo que deve permanecer estável em cada troca, como campo abaixo da tabela, ícone adjacente ou legenda da mídia. Declarar quando expansão é deliberada e qual relação deve ser preservada nesse caso.",
+      "acceptance": "A verificação mede o alvo protegido além da caixa que está mudando. Estados extremos mantêm a relação contratada ou apresentam a expansão deliberada prevista, sem perder a ação acompanhada pela pessoa.",
+      "contribution": "Especializa a estabilidade visual pelo efeito no próximo alvo de interação, e não apenas pelo tamanho do elemento que carrega.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-061",
+      "group_code": "DEMO",
+      "owner": "Engenharia + conteúdo + revisor",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Idioma e continuidade de conteúdo",
+      "key": "locale.resource_route_map",
+      "title": "Correspondência de recurso entre idiomas",
+      "value_type": "map",
+      "related_base_ids": [
+        "ENG-005",
+        "ENG-007",
+        "TIP-035"
+      ],
+      "evidence_ids": [
+        "LL-STABILITY"
+      ],
+      "activation": "Quando um artigo, caso, produto ou outra entidade tem rotas em mais de um idioma.",
+      "resolution_rule": "Associar cada recurso estável às rotas de seus idiomas e definir o destino explícito quando não existe tradução. A troca de idioma deve resolver pela identidade do conteúdo, sem depender apenas de concatenar um prefixo à URL.",
+      "acceptance": "Alternar idioma no meio de um artigo mantém o mesmo recurso; comparar ID de conteúdo, idioma anunciado e destino final. A ausência de tradução segue o fallback declarado.",
+      "contribution": "Acrescenta identidade compartilhada entre rotas localizadas e fallback de tradução ao mapa geral de navegação.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-062",
+      "group_code": "LOCALE",
+      "owner": "Conteúdo + tipografia + engenharia",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Idioma e continuidade de conteúdo",
+      "key": "locale.state_carryover_contract",
+      "title": "Estado preservado na troca de idioma",
+      "value_type": "object",
+      "related_base_ids": [
+        "ENG-008",
+        "ENG-022",
+        "MOT-034"
+      ],
+      "evidence_ids": [
+        "LL-STABILITY"
+      ],
+      "activation": "Quando a interface permite mudar idioma durante uma tarefa, demonstração ou leitura.",
+      "resolution_rule": "Enumerar os estados independentes de idioma que atravessam a troca, como seleção, passo de demonstração, posição de leitura e entradas permitidas. Declarar também os estados que precisam ser reiniciados ou convertidos.",
+      "acceptance": "Mudar idioma com a interface já alterada preserva os estados contratados e traduz sua apresentação; testar a partir de uma seleção e de um resultado já concluído, não apenas do estado inicial.",
+      "contribution": "Especifica continuidade entre locales, que é diferente da preservação ao voltar pelo histórico do navegador.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-063",
+      "group_code": "LOCALE",
+      "owner": "Conteúdo + tipografia + engenharia",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Idioma e continuidade de conteúdo",
+      "key": "locale.preference_precedence",
+      "title": "Precedência entre idioma da URL e preferência",
+      "value_type": "object",
+      "related_base_ids": [
+        "ENG-005",
+        "ENG-022",
+        "VAL-012"
+      ],
+      "evidence_ids": [
+        "LL-STABILITY",
+        "LL-CASE"
+      ],
+      "activation": "Quando há escolha de idioma persistida ou detecção automática além do locale explícito na URL.",
+      "resolution_rule": "Definir a precedência entre idioma explícito na URL, preferência salva, detecção e padrão do site. Resolver a política antes de tratar a rota como pronta para interação e evitar alternância tardia entre conteúdos de idiomas diferentes.",
+      "acceptance": "Abrir um deep link, alternar idioma e recarregar produz a rota e o idioma finais previstos, sem ciclos de redirecionamento ou acionamento de controles na tradução anterior.",
+      "contribution": "Torna verificável o conflito entre fontes de preferência que uma política geral de persistência não resolve sozinha.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-064",
+      "group_code": "LOCALE",
+      "owner": "Conteúdo + tipografia + engenharia",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Idioma e continuidade de conteúdo",
+      "key": "control.localized_state_envelope",
+      "title": "Dimensão reservada por estado e idioma",
+      "value_type": "matrix",
+      "related_base_ids": [
+        "CTL-008",
+        "TIP-035",
+        "COM-024"
+      ],
+      "evidence_ids": [
+        "LL-STABILITY"
+      ],
+      "activation": "Quando um controle muda de rótulo ou indicador durante uma ação e oferece mais de um idioma.",
+      "resolution_rule": "Calcular a dimensão reservada a partir dos estados e idiomas ativos, incluindo processamento e resultado. Invalidar a medida quando fonte, locale ou conteúdo que determina o envelope mudar; não congelar no valor obtido no idioma inicial.",
+      "acceptance": "Executar a sequência normal, processamento e final em um idioma e depois em outro. O controle permanece estável dentro de cada sequência e comporta a tradução sem corte, sobreposição ou redução arbitrária da fonte.",
+      "contribution": "Cruza estabilidade do estado busy com expansão por idioma e explicita a invalidação da dimensão previamente calculada.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-065",
+      "group_code": "LOCALE",
+      "owner": "Conteúdo + tipografia + engenharia",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Idioma e continuidade de conteúdo",
+      "key": "responsive_variant.content_identity",
+      "title": "Identidade de serviço entre variantes responsivas",
+      "value_type": "object",
+      "related_base_ids": [
+        "CMP-031",
+        "RSP-036",
+        "VAL-032"
+      ],
+      "evidence_ids": [
+        "EM-SERVICES"
+      ],
+      "activation": "Quando o mesmo serviço possui mais de uma variante de composição.",
+      "resolution_rule": "variantes de um mesmo serviço apontam a um `service_id` e ao mesmo inventário canônico de entregas. Uma versão pode resumir ou reordenar, mas cada diferença deve ser declarada; conteúdo de outro serviço não pode ser colado para completar o layout.",
+      "acceptance": "comparar as variantes por ID e inventário, não apenas por screenshot. Título, etiquetas, link e briefing de destino representam a mesma oferta em todas as versões.\n",
+      "contribution": "Relaciona variantes a uma taxonomia canônica e detecta etiquetas de outra oferta introduzidas na cópia de componentes.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-066",
+      "group_code": "LOCALE",
+      "owner": "Conteúdo + tipografia + engenharia",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Contato, briefing e números",
+      "key": "form.option_value_mapping",
+      "title": "Mapa inequívoco de opções do formulário",
+      "value_type": "mapping",
+      "related_base_ids": [
+        "ENG-019",
+        "ENG-020"
+      ],
+      "evidence_ids": [
+        "CN08"
+      ],
+      "activation": "Quando opções com rótulos distintos alimentam classificação ou atribuição de origem.",
+      "resolution_rule": "Dar a cada resposta significativa um identificador inequívoco; tratar a opção inicial como ausência de resposta. Registrar aliases deliberados em separado. Verificar a correspondência entre rótulo, value, dados enviados e nome usado pelo destino.",
+      "acceptance": "Enumerar as opções revela valores únicos para respostas distintas; selecionar a opção inicial não satisfaz uma pergunta obrigatória.",
+      "contribution": "Acrescenta integridade semântica da taxonomia enviada, inspirada em uma colisão de values observada no formulário.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-067",
+      "group_code": "CONTACT",
+      "owner": "Copy + formulários + engenharia",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Contato, briefing e números",
+      "key": "form.referral_dependency",
+      "title": "Dependência da identificação de indicação",
+      "value_type": "object",
+      "related_base_ids": [
+        "CMP-023",
+        "CTL-016",
+        "ENG-020"
+      ],
+      "evidence_ids": [
+        "CN08"
+      ],
+      "activation": "Quando um campo adicional só faz sentido para uma das origens de contato.",
+      "resolution_rule": "Declarar opção que ativa o campo, visibilidade, obrigatoriedade e política do valor ao trocar de origem. Preservar rascunho local apenas se isso ajudar retornar à opção; excluir valor inativo da submissão quando ele não representa a escolha atual.",
+      "acceptance": "Alternar indicação → outra origem → indicação mantém rótulo, required e payload coerentes; o formulário não solicita um nome sem a condição correspondente.",
+      "contribution": "Transforma uma incoerência observada em contrato específico de dependência entre campos; não descreve comportamento já implementado na referência.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-068",
+      "group_code": "CONTACT",
+      "owner": "Copy + formulários + engenharia",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Contato, briefing e números",
+      "key": "notice.multi_overlay_sequence",
+      "title": "Sequência de avisos simultâneos",
+      "value_type": "priority_queue",
+      "related_base_ids": [
+        "RSP-020",
+        "CTL-030",
+        "MOT-026"
+      ],
+      "evidence_ids": [
+        "CN11"
+      ],
+      "activation": "Quando consentimento, aviso institucional e navegação podem ocupar a mesma tela.",
+      "resolution_rule": "Definir prioridade, exclusividade, posição de espera e destino do foco para cada aviso. Ao fechar um, decidir se o próximo aparece imediatamente ou espera uma ação; preservar acesso à navegação e ao conteúdo relevante.",
+      "acceptance": "Com dois avisos elegíveis, existe no máximo um bloqueio modal ativo; fechar o primeiro não deixa foco preso nem torna o segundo impossível de dispensar.",
+      "contribution": "Adiciona arbitragem temporal entre avisos, além do mapa estático de camadas.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-069",
+      "group_code": "CONTACT",
+      "owner": "Copy + formulários + engenharia",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Contato, briefing e números",
+      "key": "external_booking.handoff_context",
+      "title": "Contexto na passagem para agenda externa",
+      "value_type": "object",
+      "related_base_ids": [
+        "CMP-034",
+        "CTL-007",
+        "ENG-011"
+      ],
+      "evidence_ids": [
+        "EM-BOOKING"
+      ],
+      "activation": "Quando CTAs ou cards de serviço levam a ferramenta externa de agendamento.",
+      "resolution_rule": "vincular origem, serviço, promessa do CTA, identidade do agendador, duração e fuso. Se a ferramenta não recebe o serviço escolhido, apresentar uma etapa de seleção ou uma explicação adequada; não afirmar que a agenda já sabe o interesse do visitante.",
+      "acceptance": "sair de dois serviços diferentes e verificar que o contexto necessário chega ao agendamento ou é recolhido explicitamente; carregar calendário não é registrado como reserva concluída.",
+      "contribution": "Verifica a continuidade de identidade, serviço, promessa, duração e fuso na mudança de ambiente.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-070",
+      "group_code": "CONTACT",
+      "owner": "Copy + formulários + engenharia",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Contato, briefing e números",
+      "key": "sentence_form.grammar_schema",
+      "title": "Schema gramatical do briefing",
+      "value_type": "token tree",
+      "related_base_ids": [
+        "CTL-016",
+        "CTL-017",
+        "ENG-019"
+      ],
+      "evidence_ids": [
+        "SB-CONTACT"
+      ],
+      "activation": "Quando campos e escolhas compõem uma frase contínua.",
+      "resolution_rule": "modelar a frase como texto, campos e grupos de opção com IDs estáveis. Resolver concordância, pontuação, optionalidade e ordem por idioma. Rótulos acessíveis persistem independentemente dos placeholders usados na frase.",
+      "acceptance": "frase vazia, parcialmente preenchida e completa continuam gramaticais e compreensíveis; tabulação e leitura acessível seguem a mesma ordem lógica.\n",
+      "contribution": "Separa gramática visível, IDs de campos e rótulos acessíveis com regras próprias por idioma.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-071",
+      "group_code": "CONTACT",
+      "owner": "Copy + formulários + engenharia",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Contato, briefing e números",
+      "key": "sentence_form.inline_measure",
+      "title": "Medida e quebra dos campos inline",
+      "value_type": "function + limits",
+      "related_base_ids": [
+        "CTL-018",
+        "RSP-012",
+        "RSP-025"
+      ],
+      "evidence_ids": [
+        "SB-CONTACT"
+      ],
+      "activation": "Quando inputs ocupam lacunas em texto corrido.",
+      "resolution_rule": "decidir largura mínima, crescimento com entrada, máximo antes de quebra e alinhamento entre texto corrido e campos. Dados longos devem poder ser lidos e editados sem fazer a frase inteira fugir da tela.",
+      "acceptance": "nomes e emails curtos e longos preservam caret, foco, rótulo e continuação; o teclado virtual e mensagens de erro não desassociam o campo do trecho da frase.\n",
+      "contribution": "Controla crescimento e quebra conforme dados reais sem perder caret, rótulo ou continuidade da frase.",
+      "kind": "new_mechanism",
+      "origin": "project_decision",
+      "catalog_id": "REV-072",
+      "group_code": "CONTACT",
+      "owner": "Copy + formulários + engenharia",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Contato, briefing e números",
+      "key": "sentence_form.choice_embedding",
+      "title": "Opções embutidas com semântica de seleção",
+      "value_type": "object",
+      "related_base_ids": [
+        "CTL-022",
+        "SUP-028",
+        "RSP-023"
+      ],
+      "evidence_ids": [
+        "SB-CONTACT"
+      ],
+      "activation": "Quando escolhas aparecem como palavras ou pílulas dentro da frase.",
+      "resolution_rule": "grupos de opções inseridos na frase preservam semântica de seleção única ou múltipla. Definir como seleção altera a leitura, largura e quebra; uma rotação ou tratamento expressivo do estado selecionado não muda a área de interação.",
+      "acceptance": "teclado e toque selecionam exatamente uma opção quando o grupo é radio; opção longa ou selecionada não cobre a vizinha e o estado não depende apenas de cor.\n",
+      "contribution": "Preserva grupo de seleção e área clicável mesmo com estilo expressivo e mudança de comprimento.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-073",
+      "group_code": "CONTACT",
+      "owner": "Copy + formulários + engenharia",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Contato, briefing e números",
+      "key": "animated_price.range_invariant",
+      "title": "Invariantes de faixa monetária animada",
+      "value_type": "object",
+      "related_base_ids": [
+        "MOT-031",
+        "CMP-016",
+        "VAL-032"
+      ],
+      "evidence_ids": [
+        "SB-PRICING"
+      ],
+      "activation": "Quando mínimo e máximo de uma faixa de preço são animados.",
+      "resolution_rule": "animar uma faixa monetária como um par com moeda, separadores, qualificador e invariantes. Guardar o valor comercial final separadamente da projeção visual; se o contador for usado, ele não deve ser interpretável como uma promoção temporária.",
+      "acceptance": "mínimo não ultrapassa máximo; valor final visual coincide com a fonte e valor acessível; reentrada, corte da animação ou redução de movimento não estacionam num preço intermediário.\n",
+      "contribution": "Trata limites, moeda e qualificador como um valor comercial único, separado da projeção intermediária.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-074",
+      "group_code": "CONTACT",
+      "owner": "Copy + formulários + engenharia",
+      "entry_type": "parameter_definition"
+    },
+    {
+      "group": "Contato, briefing e números",
+      "key": "identity.local_time_model",
+      "title": "Modelo de hora local da marca",
+      "value_type": "object",
+      "related_base_ids": [
+        "CMP-029",
+        "CPY-033",
+        "MOT-031",
+        "VAL-032"
+      ],
+      "evidence_ids": [
+        "SS-O11"
+      ],
+      "activation": "localização e relógios de estúdio no rodapé, como SS-O11.",
+      "resolution_rule": "zona IANA, locale, formato, data, fonte da hora e relógio analógico sincronizado; decidir se comunica presença, fuso ou disponibilidade de atendimento.",
+      "acceptance": "hora e data concordam no fuso correto, inclusive em mudanças sazonais; relógio não representa disponibilidade sem dados de atendimento.",
+      "contribution": "identidade contextual viva, além de uma string de localização. Não foi verificada a correção de fuso da referência.",
+      "kind": "specialization",
+      "origin": "project_decision",
+      "catalog_id": "REV-075",
+      "group_code": "CONTACT",
+      "owner": "Copy + formulários + engenharia",
+      "entry_type": "parameter_definition"
+    }
+  ],
+  "consolidation": {
+    "candidate_records_received": 86,
+    "selected_count": 75,
+    "protocol_only": [
+      "reference.capture_contract",
+      "reference.transfer_boundary",
+      "reference.source_revision_scope"
+    ],
+    "merged_or_base_tests": [
+      "testimonial.direction_semantics",
+      "inspection.rendered_surface_target",
+      "inspection.hydration_settlement",
+      "type.fragment_accessible_name",
+      "moving_gallery.lane_relationship",
+      "moving_gallery.seam_equation",
+      "split_text.semantic_projection",
+      "reverse_engineering.trigger_state"
+    ],
+    "note": "Contagem por definição e chave única; a mesma definição apoiada por vários sites é contada uma vez."
+  }
+}

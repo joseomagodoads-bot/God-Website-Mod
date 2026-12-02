@@ -1,0 +1,14 @@
+{
+  "name": "god-website-mode",
+  "owner": {
+    "name": "José Kawan"
+  },
+  "description": "Marketplace do God Website Mod, criado por José Kawan: skill de criação e auditoria de websites para Claude Code.",
+  "plugins": [
+    {
+      "name": "god-website-mode",
+      "source": "./",
+      "description": "Criação original de websites com o catálogo God Website Mod, três agentes especializados e verificação renderizada."
+    }
+  ]
+}

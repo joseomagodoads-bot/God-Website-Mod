@@ -1,0 +1,14 @@
+{
+  "name": "god-website-mode",
+  "owner": {
+    "name": "Osenhorjosé"
+  },
+  "description": "Marketplace do plugin God Website Mode para Claude Code.",
+  "plugins": [
+    {
+      "name": "god-website-mode",
+      "source": "./",
+      "description": "Criação original de websites com o catálogo God Website Mod, três agentes especializados e verificação renderizada."
+    }
+  ]
+}

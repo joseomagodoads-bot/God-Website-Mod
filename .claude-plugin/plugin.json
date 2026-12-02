@@ -1,0 +1,25 @@
+{
+  "name": "god-website-mode",
+  "displayName": "God Website Mode",
+  "version": "1.0.0",
+  "description": "Criação original de websites com o catálogo paramétrico God Website Mod (568 parâmetros mestres + 75 complementares): um orquestrador e três agentes (diretor criativo, construtor e revisor), contrato de decisões versionado e verificação no resultado renderizado.",
+  "author": {
+    "name": "Osenhorjosé"
+  },
+  "homepage": "https://github.com/joseomagodoads-bot/God-Website-Mod",
+  "repository": "https://github.com/joseomagodoads-bot/God-Website-Mod",
+  "license": "MIT",
+  "keywords": [
+    "website",
+    "landing-page",
+    "web-design",
+    "frontend",
+    "agents",
+    "god-website-mod"
+  ],
+  "agents": [
+    "./agents/gwm-diretor-criativo.md",
+    "./agents/gwm-construtor.md",
+    "./agents/gwm-revisor.md"
+  ]
+}

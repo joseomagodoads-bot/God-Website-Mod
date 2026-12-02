@@ -71,6 +71,20 @@ def main():
     ok(0 < len(desc) <= 1024 and "<" not in desc and ">" not in desc, "description com %d caracteres, sem < >" % len(desc))
     ok(len(texto.splitlines()) < 500, "SKILL.md com %d linhas (< 500)" % len(texto.splitlines()))
     ok((SKILL / "agents" / "openai.yaml").exists(), "agents/openai.yaml presente")
+    yaml_txt = (SKILL / "agents" / "openai.yaml").read_text(encoding="utf-8")
+    for rel in re.findall(r'icon_(?:small|large):\s*"\./([^"]+)"', yaml_txt):
+        ok((SKILL / rel).exists(), "ícone do Codex existe: %s" % rel)
+
+    print("Ícone e logo")
+    icone = RAIZ / "assets" / "icon.png"
+    if icone.exists():
+        cab = icone.read_bytes()[:24]
+        w, h = int.from_bytes(cab[16:20], "big"), int.from_bytes(cab[20:24], "big")
+        tam = icone.stat().st_size
+        ok(cab.startswith(b"\x89PNG") and w == h and 512 <= w <= 2048 and tam < 2 * 1024 * 1024,
+           "assets/icon.png: PNG quadrado de %dx%d px, %d KB (exigência: 512–2048 px, < 2 MB)" % (w, h, tam // 1024))
+    else:
+        ok(False, "assets/icon.png ausente")
 
     print("Plugin Claude Code")
     for nome in ("plugin.json", "marketplace.json"):

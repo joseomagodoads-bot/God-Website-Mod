@@ -1,6 +1,9 @@
 interface:
   display_name: "God Website Mode"
   short_description: "Sites originais com o catálogo GWM, três agentes e verificação renderizada"
+  icon_small: "./assets/icon-small.png"
+  icon_large: "./assets/icon-large.png"
+  brand_color: "#8855B6"
   default_prompt: "Use $god-website-mode para criar um site original para o meu negócio: resolva estratégia, conteúdo, identidade visual, componentes, estados e responsividade, implemente as páginas e verifique o resultado no navegador."
 
 policy:

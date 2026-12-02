@@ -1,6 +1,10 @@
-# God Website Mode
+<p align="center">
+  <img src="assets/icon.png" alt="God Website Mode" width="200">
+</p>
 
-**Criação original de websites com agentes de IA, seguindo à risca o catálogo paramétrico God Website Mod.**
+<h1 align="center">God Website Mode</h1>
+
+<p align="center"><strong>Criação original de websites com agentes de IA, seguindo à risca o catálogo paramétrico God Website Mod.</strong></p>
 
 O God Website Mode transforma um briefing em decisões concretas de conteúdo, design, implementação e validação, em vez de aplicar uma estética pronta a todo projeto. Funciona no **Claude Code** e no **Codex** com a mesma skill: um orquestrador conduz seis fases e delega a três agentes especializados. Cada decisão fica registrada num contrato versionado, e nada é declarado pronto sem evidência no site renderizado.
 
@@ -131,11 +135,13 @@ Comandos principais (`python3 <skill>/scripts/gwm.py ...`):
 ```text
 God-Website-Mod/
 ├── .claude-plugin/            plugin.json + marketplace.json (Claude Code)
+├── assets/icon.png            ícone do plugin e logo do repositório
 ├── agents/                    subagentes do Claude Code (gerados)
 ├── codex/agents/              agentes personalizados do Codex (gerados)
 ├── skills/god-website-mode/   a skill, idêntica para os dois runtimes
 │   ├── SKILL.md
-│   ├── agents/openai.yaml     metadados de interface do Codex
+│   ├── agents/openai.yaml     metadados de interface do Codex (nome, ícones, cor)
+│   ├── assets/                ícones da skill no Codex
 │   ├── papeis/                fonte única dos 3 agentes
 │   ├── references/            catálogos originais + CHECKSUMS.sha256
 │   ├── scripts/               gwm.py, capture.mjs

@@ -1010,8 +1010,12 @@ def checar_entrega(g, proj, decisoes, r, erros, avisos):
                     erros.append("%s: gate %s com evidência local inexistente ou não é arquivo: %r" % (r, nome, ref))
         elif st == "not_applicable" and vazio(gt.get("observacao")):
             erros.append("%s: gate %s not_applicable sem motivo" % (r, nome))
-        elif st == "failed" and vazio(gt.get("pendencias")):
-            erros.append("%s: gate %s reprovado sem pendência real descrita" % (r, nome))
+        elif st == "failed":
+            if vazio(gt.get("pendencias")):
+                erros.append("%s: gate %s reprovado sem pendência real descrita" % (r, nome))
+            else:
+                avisos.append("%s: gate %s não aprovado (failed), com pendência real registrada; "
+                              "aceito no contrato, mas permanece sem aprovação de qualidade" % (r, nome))
     iss = ler_json(g / "issues.json").get("issues", [])
     for it in iss:
         st = it.get("status")
@@ -1274,7 +1278,7 @@ def cmd_midia(args):
 def cmd_check(args):
     g = exigir_gwm(args)
     erros, avisos = checar(g, fase=args.fase, final=args.final)
-    alvo = "final" if args.final else ("fase %s · %s" % (args.fase, NOME_FASE[args.fase]) if args.fase else "contrato")
+    alvo = "final · integridade do contrato" if args.final else ("fase %s · %s" % (args.fase, NOME_FASE[args.fase]) if args.fase else "contrato")
     for a in avisos:
         print("AVISO  %s" % a)
     for e in erros:
@@ -1283,6 +1287,13 @@ def cmd_check(args):
         print("Condição do catálogo para avançar: %s" % CONDICAO_FASE[args.fase])
     if args.final:
         print("Regra de conclusão: cada escolha ativa resolvida, implementada e verificada na medida da sua função.")
+        gates = ler_json(g / "gates.json").get("gates", [])
+        estados = ("passed", "not_applicable", "failed", "pending")
+        contagem = {st: sum(gt.get("status") == st for gt in gates) for st in estados}
+        print("Gates (estados registrados): " + " · ".join("%s=%d" % (st, contagem[st]) for st in estados) + ".")
+        todos_aprovados = (len(gates) == 15 and contagem["passed"] == 15 and
+                           {gt.get("id") for gt in gates} == {"G%02d" % i for i in range(1, 16)})
+        print("Todos os 15 gates registrados como aprovados (passed): %s." % ("sim" if todos_aprovados else "não"))
     print("Resultado (%s): %s · %d erro(s), %d aviso(s)." % (
         alvo, "OK" if not erros else "BLOQUEADO", len(erros), len(avisos)))
     return 0 if not erros else 1

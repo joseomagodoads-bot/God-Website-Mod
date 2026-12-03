@@ -55,7 +55,9 @@ Para site simples, o orquestrador pode assumir a direção e trabalhar com const
 
 A versão 1.1 corrige o falso positivo de “todo mês”, reduz capturas duplicadas por padrão e proíbe aprovação de famílias inteiras com uma única chamada `status ... verified`. Consulte a [matriz prática de revisão](skills/god-website-mode/references/verificacao-pratica.md) e o [guia de fontes e cores](skills/god-website-mode/references/brand/uso.md).
 
-Ainda é necessário repetir o benchmark para medir o ganho de tempo. Compare o mesmo briefing/modelo com igual orçamento de tempo e a mesma bateria de testes; não atribua diferença de qualidade exclusivamente à skill quando uma versão recebeu mais revisão.
+A atualização 1.1.1 acrescenta um [protocolo opcional para comparar com/sem skill](skills/god-website-mode/references/comparacao-controlada.md): contextos independentes, primeira versão preservada antes de revisão externa, tempos por etapa e identificação de quem pediu cada correção. A matriz de revisão inclui regressões de foco, avisos invisíveis, reabertura após checkout, símbolos e espaçamento mobile. O relatório final destaca gates não aprovados mesmo quando o contrato está íntegro.
+
+Ainda é necessário repetir o benchmark para medir o ganho de tempo. Compare resultados iniciais e finais com o mesmo briefing/modelo, recursos, orçamento de tempo e bateria de testes; não atribua diferença de qualidade exclusivamente à skill quando uma versão recebeu mais revisão. Sem skill não significa sem capacidades normais do modelo nem sem revisão própria. O protocolo de comparação não acrescenta registros obrigatórios a sites comuns.
 
 ## Instalação
 
@@ -180,7 +182,7 @@ Criado na raiz de cada projeto. São artefatos de trabalho e não podem ser publ
 .gwm/
 ├── projeto.json      contexto, variáveis site.*, hipóteses, conceito, execução, fases, pendências
 ├── secoes.json       ficha 2.4 de cada seção + mapa de ritmo 2.6
-├── decisoes/         CON.json … VAL.json (os 568 IDs, todos triados) + REV.json (complementares ativos)
+├── decisoes/         triagem por família e IDs ativos; 568 registros apenas no perfil completo
 ├── gates.json        G01–G15 com resultado, método e evidência
 ├── issues.json       relatórios de divergência executável
 ├── delegacoes/       um delegation_contract por tarefa delegada
@@ -246,7 +248,7 @@ Veja [CONTRIBUTING.md](CONTRIBUTING.md) para enviar correções, relatar problem
 ## Status e limites
 
 - Catálogos: versão 1.0, preservados byte a byte.
-- Skill, agentes e scripts: versão 1.1. A validação automatizada cobre integridade dos catálogos, sincronização de agentes, metadados, comandos, ícones e o contrato das seis fases. `claude plugin validate .` depende da CLI do Claude Code instalada. A validação do pacote não comprova a qualidade comparativa de sites produzidos com e sem a skill; isso ainda precisa de testes com briefings reais nos dois runtimes.
+- Skill, agentes e scripts: versão 1.1.1. A validação automatizada cobre integridade dos catálogos, sincronização de agentes, metadados, comandos, ícones e o contrato das seis fases. `claude plugin validate .` depende da CLI do Claude Code instalada. A validação do pacote não comprova a qualidade comparativa de sites produzidos com e sem a skill; isso ainda precisa de testes com briefings reais nos dois runtimes.
 - A skill não gera imagens sozinha. Ela usa material do usuário, uma ferramenta de geração de imagem disponível no ambiente, construção controlável (SVG, HTML/CSS, capturas de interfaces construídas) ou acervo licenciado, nessa ordem, e nunca aceita caminho fictício.
 - A verificação depende de um navegador (Playwright, MCP de navegador ou equivalente). Sem ele, o revisor registra o que não pôde ser verificado, em vez de aprovar.
 

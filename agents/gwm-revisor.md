@@ -34,11 +34,13 @@ Confira a amostra real contra conteúdo e contratos: fontes carregadas, fallback
 
 ## Verificação: fase 06
 
+Ler `<skill_dir>/references/verificacao-pratica.md` e aplicar a matriz, incluindo regressões de foco, ocultação, quebras de texto e glifos em fallback.
+
 1. Sirva o build final e confira todas as rotas e seções. Registre navegador, versão, larguras e preferências. Preserve o roteiro e os resultados; não alegue Safari ou Firefox quando só executou Chromium.
 2. Faça uma captura completa por rota nas larguras 320, 390, 768 e 1440 px. Use `node "<skill_dir>/scripts/capture.mjs" --help`; adicione `--secoes` ou `--dobra` quando a captura inteira não permitir julgar um problema. Examine de fato a página inteira e seus detalhes. Não repita capturas já válidas sem uma mudança ou pergunta concreta.
 3. Execute o caminho principal, incluindo vazio, erro, correção e sucesso. Para lojas: filtrar, detalhe, adicionar/remover, quantidade, frete, assinatura e finalizar. Compare os totais com um cálculo independente; confira bloqueio de envio repetido.
-4. Depois do pedido, confirme que total antigo e botão de finalizar deixaram de ser renderizados e interativos. Conferir apenas `hidden`, classe ou variável de estado é insuficiente: CSS pode anulá-los. Teste a visibilidade calculada e o efeito real do controle.
-5. Teste abertura e fechamento de cada painel por teclado, foco inicial após transições, confinamento quando modal, Esc e retorno ao botão de origem. Com painéis fechados, faça uma sequência de Tabs e confirme que nenhum foco cai em conteúdo invisível. O verificador genérico não conhece sozinho o ciclo de cada painel.
+4. Depois do pedido, confirme que total antigo e botões anteriores deixaram de ser renderizados e interativos. Conferir apenas `hidden`, classe ou variável de estado é insuficiente: CSS pode anulá-los. Inicie imediatamente uma nova sacola e confira o estado durante e depois de transições, rolagem e timers pendentes; reexecute essa sequência após a correção.
+5. Teste abertura e fechamento de cada painel por teclado, foco inicial após transições, confinamento quando modal, Esc e retorno ao botão de origem ou destino válido se ele foi removido/desabilitado. Confira também foco ao atingir limites de quantidade e remover itens. Com painéis fechados e toasts expirados, faça uma sequência de Tabs e confirme que nenhum foco cai em conteúdo invisível. O verificador genérico não conhece sozinho esses ciclos.
 6. Verifique links, rotas diretas, âncoras sob cabeçalho fixo, toque e todos os CTAs. Use dados de teste e integrações autorizadas. Confira fontes bloqueadas, movimento reduzido e tema escuro quando previsto; no escuro, examine também produtos e imagens sobre a superfície.
 7. Meça contraste nos fundos reais, inclusive foco e hover, com `gwm contraste`, sem arredondar para aprovar. Confira console, rede, imagens e favicon. Meça bytes e requisições sob condições declaradas; não trate teste local rápido como simulação de 4G.
 8. Rode `gwm scan <pasta_publica>` e `gwm midia <pasta>` quando pertinentes. IDs do catálogo em comentários de CSS/JS também vazam para o código público. “Todo mês” é conteúdo legítimo, não marcador de trabalho.
@@ -49,8 +51,8 @@ Confira a amostra real contra conteúdo e contratos: fontes carregadas, fallback
 - Uma issue tem elemento, rota/largura/estado, esperado, observado, impacto, dono, IDs quando úteis, correção, rechecagem, gravidade e evidência. Use `gwm issue nova --dados '<json>'`; nunca escreva só “melhorar mobile”.
 - Marque um registro ativo por vez com `gwm status <decision_id> verified --evidencia <arquivo> --metodo inspection|executed_test`. A evidência deve mostrar aquele critério, estado, escopo e revisão. Não use listas ou seletor de família para carimbar verificações em lote; repetir uma única captura não cria cobertura.
 - No perfil enxuto, gates e roteiros expressam a cobertura do projeto; parâmetros sem ficha não são apresentados como verificados. No completo, cada decisão aplicável ainda exige comprovação própria ou pendência real.
-- Registre gates com resultado, método, evidência e pendência quando houver. Sem execução, registre “não verificado” e o motivo, sem converter isso em aprovação.
-- Distinga executado, inspecionado, inferido e não verificado. Compreensão por pessoas reais, conversão e acessibilidade integral não são comprovadas por captura automatizada.
+- Registre gates com resultado, método, evidência e pendência quando houver. Sem execução, registre “não verificado” e o motivo, sem converter isso em aprovação ou defeito observado. Isso inclui G12 quando o cenário de movimento não foi executado. “Registrado” e `gwm check --final` sem erros não significam teste executado ou aprovado.
+- Distinga executado, inspecionado, inferido e não verificado. Se viu uma captura sem arquivo disponível, descreva a observação e essa limitação; não forneça caminho fictício. Um iframe com largura mobile não comprova toque ou teste em dispositivo móvel. Compreensão por pessoas reais, conversão e acessibilidade integral não são comprovadas por captura automatizada.
 
 ## Rechecagem e limites
 

@@ -137,6 +137,51 @@ class LeanWorkflowTests(unittest.TestCase):
         self.write("gates.json", gates)
         self.assertIn("exatamente G01 a G15", self.cli("check", "--final", ok=False))
 
+    def test_final_reports_documented_failed_gate_without_blocking_contract(self):
+        self.ready_fixture()
+        self.cli("gate", "G12", "failed", "--pendencia",
+                 "Movimento reduzido não emulado no navegador; CSS inspecionado, cenário renderizado não verificado.")
+        out = self.cli("check", "--final")
+        self.assertIn("AVISO  Fase 06 (Verificação): gate G12", out)
+        self.assertIn("não aprovado (failed), com pendência real registrada", out)
+        self.assertIn("permanece sem aprovação de qualidade", out)
+        self.assertIn("passed=14 · not_applicable=0 · failed=1 · pending=0", out)
+        self.assertIn("Todos os 15 gates registrados como aprovados (passed): não.", out)
+        self.assertIn("Resultado (final · integridade do contrato): OK · 0 erro(s), 1 aviso(s).", out)
+        self.assertEqual(self.read("gates.json")["gates"][11]["status"], "failed")
+
+    def test_final_still_blocks_failed_without_pending_record_and_pending_gate(self):
+        self.ready_fixture()
+        gates = self.read("gates.json")
+        for status, pendencias, expected in [
+                ("failed", [], "reprovado sem pendência real descrita"),
+                ("pending", ["Limitação documentada não resolve gate sem resultado."], "sem resultado")]:
+            with self.subTest(status=status):
+                gates["gates"][11].update(status=status, pendencias=pendencias)
+                self.write("gates.json", gates)
+                out = self.cli("check", "--final", ok=False)
+                self.assertIn("ERRO   Fase 06 (Verificação): gate G12", out)
+                self.assertIn(expected, out)
+                self.assertIn("Resultado (final · integridade do contrato): BLOQUEADO", out)
+                self.assertIn("failed=%d · pending=%d" % (status == "failed", status == "pending"), out)
+                self.assertNotIn("aceito no contrato", out)
+
+    def test_final_all_passed_has_no_new_warnings(self):
+        self.ready_fixture()
+        out = self.cli("check", "--final")
+        self.assertIn("passed=15 · not_applicable=0 · failed=0 · pending=0", out)
+        self.assertIn("Todos os 15 gates registrados como aprovados (passed): sim.", out)
+        self.assertIn("Resultado (final · integridade do contrato): OK · 0 erro(s), 0 aviso(s).", out)
+        self.assertNotIn("AVISO", out)
+
+    def test_final_reports_not_applicable_separately_from_passed(self):
+        self.ready_fixture()
+        self.cli("gate", "G12", "not_applicable", "--obs", "Recurso fora do escopo deste fixture.")
+        out = self.cli("check", "--final")
+        self.assertIn("passed=14 · not_applicable=1 · failed=0 · pending=0", out)
+        self.assertIn("Todos os 15 gates registrados como aprovados (passed): não.", out)
+        self.assertIn("0 erro(s), 0 aviso(s).", out)
+
     def test_active_decision_cannot_be_deleted_to_bypass_review(self):
         self.ready_fixture()
         tip = self.read("decisoes/TIP.json")

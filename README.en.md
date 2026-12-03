@@ -37,7 +37,9 @@ The capture script defaults to four full-page screenshots at 320, 390, 768 and 1
 
 `node <skill>/scripts/brand.mjs` queries the author-supplied 100-font and 100-color registries with optional presets and freshly calculated contrast. These are suggestions, not verified licenses or mandatory palettes. Read [usage and provenance](skills/god-website-mode/references/brand/uso.md).
 
-No fixed speedup is claimed. Compare versions with the same task, model, resources, time budget and test coverage.
+Version 1.1.1 adds an [optional comparison protocol](skills/god-website-mode/references/comparacao-controlada.md): isolated contexts, preserved first runnable versions before external review, separate stage timings and correction provenance. Review guidance covers invisible focus targets, disabled quantity controls, immediate reopening after checkout, missing icon glyphs and mobile text spacing. Final checks highlight unapproved gates even when the contract is valid.
+
+No fixed speedup is claimed. Compare initial and final versions with the same task, model, resources, time budget and test coverage. A shared reviewer can improve both outputs; do not attribute that improvement entirely to the skill. The baseline retains the model's normal capabilities and self-review. Comparison records are not required for ordinary website projects.
 
 ## Requirements
 

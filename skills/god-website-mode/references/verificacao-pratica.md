@@ -1,6 +1,6 @@
 # Verificação do resultado
 
-Aplicar aos estados e rotas do escopo. Registrar navegador, versão do site, viewport, ação, resultado observado e arquivo de evidência. Reutilizar um relatório com casos identificados em vez de criar um arquivo por parâmetro. Esta matriz complementa G01–G15; não constitui certificação WCAG.
+Aplicar aos estados e rotas do escopo. Registrar navegador, versão do site, viewport, ação, resultado observado e arquivo de evidência, quando existente. Uma captura vista apenas na sessão pode sustentar a observação descrita, mas não é um arquivo salvo: declarar essa limitação e não inventar caminho. Reutilizar um relatório com casos identificados em vez de criar um arquivo por parâmetro. Esta matriz complementa G01–G15; não constitui certificação WCAG.
 
 | Área | Verificar | Evidência útil |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ Aplicar aos estados e rotas do escopo. Registrar navegador, versão do site, vie
 | Responsividade | 320, 390, 768 e 1440 px; título, logo, preços, controles, cortes e rolagem lateral | Capturas vistas pelo revisor e medição de overflow |
 | Breakpoints | Testar imediatamente antes/depois de uma regra que reorganiza conteúdo | Captura adicional somente da faixa que apresentou dúvida |
 | Cabeçalho fixo | Clicar âncoras e conferir título/controle abaixo do topo | Posição renderizada após a navegação |
-| Fontes | Confirmar arquivo carregado; bloquear sua requisição em novo contexto e verificar fallback | Relatório de rede e captura do cenário sem fonte |
+| Fontes | Confirmar arquivo carregado; bloquear sua requisição em novo contexto e verificar fallback, inclusive símbolos Unicode | Relatório de rede e captura do cenário sem fonte; se um ícone vira quadrado, substituir por SVG e reexaminar |
 | Cor | Calcular contraste dos pares aplicados e conferir produtos/ilustrações sobre as superfícies | Razão numérica e inspeção da composição; uma não substitui a outra |
 | Tema | Testar claro/escuro quando suportado ou imposto pelo visualizador | Capturas de cada cenário aplicável; não inventar um tema extra |
 | Movimento | Emular movimento reduzido e verificar animações/transições e comportamento | Cenário reduzido executado, além da presença da regra CSS |
@@ -27,16 +27,17 @@ O relatório automático de captura é uma triagem. A amostragem de Tab aponta s
 
 ## Casos que não podem passar só pelo atributo
 
-- Rodapé da sacola: após concluir, total antigo e botão de finalizar não devem aparecer nem receber foco. CSS `display:flex` pode anular a ocultação esperada. Uma regra `[hidden] { display: none !important; }` pode ser apropriada, respeitando componentes e `hidden="until-found"`; conferir o comportamento efetivo.
+- Rodapé da sacola: após concluir, total antigo e botões anteriores não devem aparecer nem receber foco. CSS `display:flex` pode anular a ocultação esperada. Uma regra `[hidden] { display: none !important; }` pode ser apropriada, respeitando componentes e `hidden="until-found"`; conferir o comportamento efetivo. Iniciar imediatamente uma nova sacola e verificar o resultado também após transições, rolagem e timers pendentes; callbacks do pedido anterior não podem fechar ou sobrescrever o novo estado.
 - Painel com transição: chamar `focus()` enquanto `visibility:hidden` ainda está ativo pode não mover o foco. Abrir, esperar o estado visível de forma determinística e confirmar foco. Evitar um tempo fixo arbitrário como prova.
-- Foco de retorno: guardar o acionador e restaurar foco quando ainda existe e pode recebê-lo; definir destino alternativo quando foi removido.
-- Camadas fechadas: usar `inert`, desmontagem ou mecanismo equivalente com estado consistente; `aria-hidden` sozinho não retira controles da ordem de Tab.
+- Foco de retorno e de atualização: guardar o acionador e restaurar foco quando ainda existe e pode recebê-lo; definir destino alternativo quando foi removido ou desabilitado. Testar quantidade no limite mínimo/máximo e remoção do item pelo teclado: se o botão focado fica `disabled` ou desaparece, o foco deve ir para um controle pertinente e utilizável.
+- Camadas fechadas e toasts expirados: `opacity:0` ainda permite foco; `aria-hidden` sozinho não retira controles da ordem de Tab. Usar `hidden`, `inert`, desmontagem ou mecanismo equivalente conforme o estado, e verificar ocultação efetiva e teclado após a transição.
+- Quebras de texto: ocultar um `<br>` no mobile pode unir palavras. Preservar um espaço no texto e conferir a frase renderizada dos dois lados do breakpoint.
 - Compra: não executar pagamento real como teste sem autorização. Em demonstração, comunicar que o resultado é simulado. Verificar separadamente a integração real quando ela fizer parte do escopo e houver ambiente de teste.
 
 ## Limites e rechecagem
 
-Não chamar “verificados” itens apenas relacionados a uma captura. Apontar o caso executado e a região/estado observados. Gate aprovado requer evidência real; registro consistente não prova que a observação aconteceu.
+Não chamar “verificados” itens apenas relacionados a uma captura. Apontar o caso executado e a região/estado observados. Gate aprovado requer evidência real; “registrado” e `gwm check --final` sem erros comprovam consistência dos registros, não execução nem aprovação dos testes. Se G12 não foi executado, declarar a lacuna: ela não prova um defeito de movimento nem permite aprovar o gate.
 
 Depois de uma correção, repetir o caso que falhou e suas dependências. Alteração no cálculo exige reexecutar totais; alteração em CSS global exige conferir as larguras afetadas; mudança local de legenda não exige repetir toda a bateria de rede. Guardar capturas anteriores úteis para comparação, sem acumular duplicatas sem finalidade.
 
-Não generalizar Chrome para outros navegadores, conexão rápida para rede lenta nem inspeção do agente para teste com pessoas. Reportar explicitamente esses limites quando relevantes. Comparações de desempenho entre sites devem incluir os mesmos recursos e condições; fontes externas não podem desaparecer do custo de uma das versões.
+Não generalizar Chrome para outros navegadores, conexão rápida para rede lenta nem inspeção do agente para teste com pessoas. Um iframe estreito permite avaliar composição nessa largura; não comprova comportamento de dispositivo móvel, toque ou teclado virtual. Reportar explicitamente esses limites quando relevantes. Comparações de desempenho entre sites devem incluir os mesmos recursos e condições; fontes externas não podem desaparecer do custo de uma das versões.

@@ -13,6 +13,8 @@ Entregar o website utilizável. Preservar três mecanismos: comparar pelo menos 
 
 `SKILL_DIR` é a pasta deste arquivo. Nos comandos abaixo, `gwm` significa `python3 "<SKILL_DIR>/scripts/gwm.py"`, com caminho absoluto. Executar no projeto do site, não no repositório que distribui a skill.
 
+Se o pedido for comparar com/sem skill ou medir ganho, ler o [protocolo de comparação](references/comparacao-controlada.md) **antes de delegar**. Ele se aplica ao coordenador do experimento; não repassar a GWM ao controle sem skill. Não acrescentar esse protocolo a projetos comuns.
+
 1. Ler instruções do projeto e pedido. Inspecionar stack, arquivos, conteúdo e assets existentes. Preservar alterações do usuário.
 2. Executar `gwm verify` uma vez por sessão/versão da skill. Os catálogos originais ficam intactos, com seus checksums; não repetir a leitura integral a cada delegação.
 3. Executar `gwm init`. Projetos novos usam **perfil enxuto**. `gwm init --perfil completo` mantém a auditoria individual dos 568 parâmetros quando solicitada. Projetos existentes sem perfil continuam completos; `init` não converte nem apaga decisões.
@@ -99,7 +101,7 @@ Usar `capture.mjs` para uma captura de página inteira por viewport inicialmente
 
 Abrir issues com elemento, viewport/estado, esperado, observado, impacto, dono, correção e rechecagem. Corrigir por gravidade, começando por fluxo e conteúdo faltante. O revisor confirma a correção no resultado. Repetir somente regiões e dependências afetadas. Não reabrir uma rodada sem defeito ou dúvida concreta.
 
-Registrar resultado, método e evidência de cada gate. `not_applicable` precisa de justificativa; teste não executado é limitação, não aprovação. Testes em Chrome não comprovam Safari/Firefox. `gwm check --final` valida registros e integridade, não constitui certificação visual ou de acessibilidade.
+Registrar resultado, método e evidência de cada gate. `not_applicable` precisa de justificativa; teste não executado é limitação, não aprovação. Testes em Chrome não comprovam Safari/Firefox. `gwm check --final` valida registros e integridade, não constitui certificação visual ou de acessibilidade. Informar gates não aprovados e seu efeito mesmo quando uma pendência documentada permite concluir o contrato; não resumir esse caso como “todos os testes passaram”.
 
 ## Mudanças e entrega
 
@@ -118,4 +120,4 @@ Revisar decisões consumidas com `gwm revisar <decision_id> --motivo "..."`; rev
 - Complementares: consultar `gwm show rev-uso` e `gwm show <REV-xxx>` apenas quando o mecanismo ajuda a tarefa; registrar ativos em `REV.json` e ler os parâmetros relacionados.
 - Comandos: `gwm --help`, `gwm show formato`, `gwm show delegacao`, `gwm show gates`, `gwm show diagnostico`, `gwm painel`, `gwm contraste`, `gwm midia`. Não repetir consultas sem nova necessidade.
 
-Não prometer redução fixa de tempo. Para comparar versões, usar o mesmo briefing, modelo, recursos e orçamento de tempo, medir espera, construção, registro e revisão separadamente, e aplicar a mesma bateria aos sites. O ganho pretendido é menos registro repetido com revisão preservada; o tamanho real do ganho exige novo teste.
+Não prometer redução fixa de tempo. Em comparações, preservar a primeira versão navegável antes de revisão externa e apresentar separadamente resultados iniciais e finais, conforme o [protocolo de comparação](references/comparacao-controlada.md). Uma revisão compartilhada pode melhorar ambos; registrar essa intervenção e não atribuir o ganho inteiro à skill. O ganho pretendido é menos registro repetido com revisão preservada; o tamanho real do ganho exige medição.

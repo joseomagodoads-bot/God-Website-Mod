@@ -2,7 +2,8 @@
 """Teste de ponta a ponta do scripts/gwm.py.
 
 Simula um projeto que percorre as fases 01 a 06 até `check --final` e confirma que
-cada regra do contrato bloqueia quando deve. Não usa rede nem navegador.
+cada regra do contrato bloqueia quando deve. Não usa rede nem navegador. As evidências artificiais abaixo testam apenas o schema;
+não representam verificação de um website nem devem ser copiadas para projetos.
 Uso: python3 tools/teste_gwm.py
 """
 import json
@@ -63,7 +64,7 @@ def main():
         proj = Path(tmp)
         g = proj / ".gwm"
         rodar(proj, "verify")
-        rodar(proj, "init")
+        rodar(proj, "init", "--perfil", "completo")
         afirmar(len(ler(g / "decisoes" / "TIP.json")["decisoes"]) == 42, "TIP deveria ter 42 IDs")
         saida = rodar(proj, "init")
         afirmar("nada" in saida, "init repetido não deveria sobrescrever")

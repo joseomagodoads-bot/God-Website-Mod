@@ -132,12 +132,21 @@ def main():
     if shutil.which("node"):
         c, out = rodar("node", str(SKILL / "scripts" / "capture.mjs"), "--help")
         ok(c == 0 and "--viewports" in out, "capture.mjs --help")
+        for script in ("teste_brand.mjs", "teste_capture.mjs"):
+            args = ["node", str(RAIZ / "tools" / script)]
+            if script == "teste_capture.mjs":
+                args.append("--sem-navegador")
+            c, out = rodar(*args)
+            ok(c == 0, script + " (sem navegador)" + ("" if c == 0 else "\n" + out[-2000:]))
     else:
         print("  · node ausente: capture.mjs não verificado")
     c, out = rodar("bash", "-n", str(RAIZ / "install.sh"))
     ok(c == 0, "install.sh sem erro de sintaxe")
     c, out = rodar(sys.executable, str(RAIZ / "tools" / "teste_gwm.py"))
     ok(c == 0, "teste de ponta a ponta do gwm.py" + ("" if c == 0 else "\n" + out[-2000:]))
+
+    c, out = rodar(sys.executable, str(RAIZ / "tools" / "teste_lean.py"))
+    ok(c == 0, "perfil enxuto e compatibilidade" + ("" if c == 0 else "\n" + out[-3000:]))
 
     print()
     if erros:

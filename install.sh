@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instala o God Website Mode (skill + 3 agentes) no Claude Code e/ou no Codex.
+# Instala o God Website Mode (skill + 5 papéis, especialistas acionados sob demanda) no Claude Code e/ou no Codex.
 #
 #   ./install.sh                      Claude Code e Codex, escopo do usuário
 #   ./install.sh --claude             só Claude Code
@@ -64,11 +64,11 @@ if [ "$DESINSTALAR" = 1 ]; then
   echo "Removendo God Website Mode…"
   if [ "$CLAUDE" = 1 ]; then
     remover "$CLAUDE_SKILLS/$NOME"
-    for a in gwm-diretor-criativo gwm-construtor gwm-revisor; do remover "$CLAUDE_AGENTS/$a.md"; done
+    for a in gwm-diretor-criativo gwm-construtor gwm-revisor gwm-conteudo-midia gwm-sistema-visual; do remover "$CLAUDE_AGENTS/$a.md"; done
   fi
   if [ "$CODEX" = 1 ]; then
     remover "$CODEX_SKILLS/$NOME"
-    for a in gwm-diretor-criativo gwm-construtor gwm-revisor; do remover "$CODEX_AGENTS/$a.toml"; done
+    for a in gwm-diretor-criativo gwm-construtor gwm-revisor gwm-conteudo-midia gwm-sistema-visual; do remover "$CODEX_AGENTS/$a.toml"; done
   fi
   exit 0
 fi

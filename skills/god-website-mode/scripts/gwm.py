@@ -40,7 +40,8 @@ MESTRE = REF / "GOD_WEBSITE_MOD_PARAMETROS_MESTRES(1).md"
 COMP_MD = REF / "GOD_WEBSITE_MOD_PARAMETROS_COMPLEMENTARES_01.md"
 COMP_JSON = REF / "GOD_WEBSITE_MOD_PARAMETROS_COMPLEMENTARES_01.json"
 CHECKSUMS = REF / "CHECKSUMS.sha256"
-VERSAO_GWM = "1.0"
+VERSAO_GWM = "1.1"
+PERFIS = ("enxuto", "completo")
 
 FAMILIAS = ["CON", "ART", "NAR", "COM", "ORQ", "TIP", "COR", "SUP", "CTL",
             "CPY", "DEM", "MID", "CMP", "RSP", "MOT", "ENG", "VAL"]
@@ -137,20 +138,23 @@ GRAVIDADES = ["bloqueio", "maior", "menor"]
 STATUS_ISSUE = ["aberta", "corrigida", "verificada", "pendencia_real"]
 STATUS_GATE = ["pending", "passed", "failed", "not_applicable"]
 
+# TODO is a technical marker only when delimited or inside a comment.
+# Portuguese prose such as "todo mês" and "TODO O CATÁLOGO" is legitimate.
+TODO_TECNICO = r"(?:\bTODO\b(?=\s*(?:[:\[()\]]|$|<|[*/]))|(?://|/\*|<!--)\s*TODO\b)"
 MARCADORES_PROVISORIOS = re.compile(
-    r"lorem ipsum|\bTODO\b|\bFIXME\b|\bTBD\b|\bXXX\b|depois preenche|\ba definir\b|"
+    TODO_TECNICO + r"|lorem ipsum|\bFIXME\b|\bTBD\b|\bXXX\b|depois preenche|\ba definir\b|"
     r"\[inserir|inserir aqui|texto aqui|your text here|placeholder text|texto provis[oó]rio",
     re.IGNORECASE)
 # Na varredura do conteúdo público estes só geram aviso: podem ser legítimos no texto final.
 MARCADORES_FRACOS = re.compile(r"\ba definir\b|coming soon|\bem breve\b", re.IGNORECASE)
 MARCADORES_FORTES = re.compile(
-    r"lorem ipsum|\bTODO\b|\bFIXME\b|\bTBD\b|\bXXX\b|depois preenche|"
+    TODO_TECNICO + r"|lorem ipsum|\bFIXME\b|\bTBD\b|\bXXX\b|depois preenche|"
     r"\[inserir|inserir aqui|texto aqui|your text here|placeholder text|texto provis[oó]rio",
     re.IGNORECASE)
 ID_CATALOGO = re.compile(r"\b(?:%s|REV)-\d{3}\b" % "|".join(FAMILIAS))
 MARCADORES_INTERNOS = re.compile(
     r"decision_id|catalog_id|delegation_contract|\.gwm/|gwm-diretor|gwm-construtor|gwm-revisor|"
-    r"God Website Mod|hero premium|se[cç][aã]o de prova social|agente de copy", re.IGNORECASE)
+    r"gwm-conteudo-midia|gwm-sistema-visual|God Website Mod|hero premium|se[cç][aã]o de prova social|agente de copy", re.IGNORECASE)
 EXT_IMAGEM = re.compile(r"[\w./-]+\.(?:png|jpe?g|webp|avif|gif|svg|mp4|webm|woff2?|ttf|otf)\b", re.I)
 
 
@@ -476,9 +480,24 @@ def exigir_gwm(args):
     return g
 
 
-def esqueleto_projeto(cat):
+def perfil_projeto(proj):
+    """Legacy contracts keep complete coverage until explicitly migrated outside init."""
+    perfil = proj.get("perfil", "completo")
+    if perfil not in PERFIS:
+        raise SystemExit("perfil inválido: %r (use enxuto ou completo)" % perfil)
+    return perfil
+
+
+def registro_pendente(cat, pid):
+    fam = familia_de(pid)
+    return {"catalog_id": pid, "parametro": cat.params[pid]["parametro"], "decision_id": pid,
+            "applies": None, "owner": DONO_PADRAO[fam], "status": "pending", "revision": 0}
+
+
+def esqueleto_projeto(cat, perfil="enxuto"):
     return {
         "gwm_versao": VERSAO_GWM,
+        "perfil": perfil,
         "skill_dir": str(SKILL_DIR),
         "catalogo": {"mestre_sha256": sha256(MESTRE), "complementar_md_sha256": sha256(COMP_MD),
                      "complementar_json_sha256": sha256(COMP_JSON)},
@@ -499,7 +518,7 @@ def esqueleto_projeto(cat):
         "hipoteses": [],
         "conceito": {"escolhido": None, "criterios": [], "justificativa": "", "descartes": []},
         "traducoes_esteticas": [],
-        "viewports": ["390x844", "768x1024", "1440x900"],
+        "viewports": ["320x720", "390x844", "768x1024", "1440x900"],
         "mecanismos_complementares": [],
         "execucao": {"stack": None, "comando_instalar": None, "comando_dev": None, "comando_build": None,
                      "url_local": None, "pasta_publica": None, "ultimo_build": None},
@@ -518,14 +537,17 @@ def cmd_init(args):
     (g / "delegacoes").mkdir(exist_ok=True)
     (g / "evidencias").mkdir(exist_ok=True)
     if not (g / "projeto.json").exists():
-        gravar_json(g / "projeto.json", esqueleto_projeto(cat))
+        gravar_json(g / "projeto.json", esqueleto_projeto(cat, args.perfil or "enxuto"))
         criados.append("projeto.json")
     else:
         proj = ler_json(g / "projeto.json")
+        if args.perfil and args.perfil != perfil_projeto(proj):
+            raise SystemExit("Este projeto já usa perfil %s. init não altera o perfil nem apaga decisões existentes." % perfil_projeto(proj))
         if proj.get("skill_dir") != str(SKILL_DIR):
             proj["skill_dir"] = str(SKILL_DIR)
             gravar_json(g / "projeto.json", proj)
             criados.append("projeto.json (skill_dir atualizado)")
+    perfil = perfil_projeto(ler_json(g / "projeto.json"))
     if not (g / "secoes.json").exists():
         gravar_json(g / "secoes.json", {"paginas": [], "mapa_de_ritmo": []})
         criados.append("secoes.json")
@@ -538,9 +560,9 @@ def cmd_init(args):
             "familia": fam,
             "dono_padrao": dono,
             "agente": AGENTE_DO_PAPEL[dono],
-            "decisoes": [{"catalog_id": pid, "parametro": cat.params[pid]["parametro"], "decision_id": pid,
-                          "applies": None, "owner": dono, "status": "pending", "revision": 0}
-                         for pid in cat.ids_familia(fam)],
+            "triagem": {"status": "pending", "motivo": "", "selected_ids": []},
+            "decisoes": [registro_pendente(cat, pid) for pid in cat.ids_familia(fam)]
+                        if perfil == "completo" else [],
         })
         criados.append("decisoes/%s.json" % fam)
     p = g / "decisoes" / "REV.json"
@@ -564,9 +586,35 @@ def cmd_init(args):
             "Nada desta pasta é conteúdo público: não publique `.gwm/` junto com o site (ORQ-022).\n",
             encoding="utf-8")
         criados.append("LEIA.md")
-    print("Contrato em %s" % g)
+    print("Contrato em %s · perfil %s" % (g, perfil))
     print("Criados: " + (", ".join(criados) if criados else "nada (já existia; nada foi sobrescrito)"))
     print("skill_dir: %s" % SKILL_DIR)
+
+
+def cmd_triagem(args):
+    """Record why a family needs explicit decisions; absence is not a verification claim."""
+    g = exigir_gwm(args)
+    proj = ler_json(g / "projeto.json")
+    if perfil_projeto(proj) != "enxuto":
+        raise SystemExit("triagem compacta é exclusiva do perfil enxuto; mantenha os registros completos neste projeto.")
+    if vazio(args.motivo):
+        raise SystemExit("triagem exige --motivo concreto, inclusive quando não precisa de registro individual.")
+    cat = Catalogo()
+    ids = list(dict.fromkeys(x.strip().upper() for x in (args.ids or "").split(",") if x.strip()))
+    for pid in ids:
+        if pid not in cat.params or familia_de(pid) != args.familia:
+            raise SystemExit("ID %s não pertence à família %s." % (pid, args.familia))
+    p = g / "decisoes" / (args.familia + ".json")
+    dados = ler_json(p)
+    existentes = {e.get("catalog_id") for e in dados.get("decisoes", [])}
+    dados.setdefault("decisoes", []).extend(registro_pendente(cat, pid) for pid in ids if pid not in existentes)
+    # Selection is additive: re-triage never deletes work or silently waives active decisions.
+    selecionados = sorted({e.get("catalog_id") for e in dados["decisoes"]})
+    dados["triagem"] = {"status": "revisada", "motivo": args.motivo,
+                         "selected_ids": selecionados, "data": agora()}
+    gravar_json(p, dados)
+    print("%s: triagem registrada; %d parâmetro(s) com registro individual. Isso não declara verificação." %
+          (args.familia, len(selecionados)))
 
 
 def carregar_decisoes(g):
@@ -611,7 +659,15 @@ def localizar(g, decision_id):
     return None, None, None
 
 
-def validar_registro(e, cat, idx, erros, avisos, onde):
+def evidencia_local_existe(g, referencia):
+    ref = referencia.get("ref") if isinstance(referencia, dict) else referencia
+    if not isinstance(ref, str) or not ref.strip() or re.match(r"^[a-z]+://", ref, re.I):
+        return False
+    caminho = re.sub(r":\d+(?:-\d+)?$", "", ref.split("#", 1)[0])
+    return (raiz_de(g) / caminho).is_file()
+
+
+def validar_registro(e, cat, idx, erros, avisos, onde, g):
     cid = e.get("catalog_id")
     did = e.get("decision_id")
     st = e.get("status")
@@ -683,6 +739,16 @@ def validar_registro(e, cat, idx, erros, avisos, onde):
     if st == "verified":
         if vazio(e.get("evidence")):
             erros.append("%s: verified exige evidência efetiva" % onde)
+        evidencias = e.get("evidence") or []
+        observadas = [ref for ref in evidencias if isinstance(ref, dict) and "method" in ref]
+        # Typed observations are the verification proof; earlier implementation
+        # references may legitimately be remote. Legacy untyped records must
+        # still supply only existing local evidence, never just an external URL.
+        for ref in observadas or evidencias:
+            if isinstance(ref, dict) and "method" in ref and ref["method"] not in METODOS:
+                erros.append("%s: método de evidência observado inválido: %r" % (onde, ref["method"]))
+            if not evidencia_local_existe(g, ref):
+                erros.append("%s: evidência local inexistente ou não é arquivo: %r" % (onde, ref))
         va = e.get("verified_against") or {}
         if va.get("self_revision") != e.get("revision"):
             erros.append("%s: verified_against.self_revision (%s) ≠ revision (%s): verificação de outra versão" % (
@@ -702,6 +768,8 @@ def checar(g, fase=None, final=False):
     decisoes = carregar_decisoes(g)
     idx = indice_revisoes(g, decisoes)
 
+    perfil = perfil_projeto(proj)
+
     # unicidade e cobertura
     vistos = {}
     por_cid = {}
@@ -714,10 +782,26 @@ def checar(g, fase=None, final=False):
         if fam != "REV" and familia_de(e.get("catalog_id")) != fam:
             erros.append("%s: catalog_id em arquivo de outra família" % onde)
         por_cid.setdefault(e.get("catalog_id"), []).append(e)
-        validar_registro(e, cat, idx, erros, avisos, onde)
-    for pid in cat.params:
-        if pid not in por_cid:
-            erros.append("%s: parâmetro sem registro (precisa ser triado: decisão ou not_applicable)" % pid)
+        validar_registro(e, cat, idx, erros, avisos, onde, g)
+    if perfil == "completo":
+        for pid in cat.params:
+            if pid not in por_cid:
+                erros.append("%s: parâmetro sem registro (precisa ser triado: decisão ou not_applicable)" % pid)
+    else:
+        for fam in FAMILIAS:
+            arquivo = g / "decisoes" / (fam + ".json")
+            if not arquivo.exists():
+                erros.append("%s: arquivo de família ausente; rode init para completar a estrutura" % fam)
+                continue
+            dados = ler_json(arquivo)
+            tri = dados.get("triagem", {})
+            if tri.get("status") == "revisada":
+                selecionados = tri.get("selected_ids", [])
+                ativos = {e.get("catalog_id") for e in dados.get("decisoes", [])}
+                if not isinstance(selecionados, list) or set(selecionados) != ativos:
+                    erros.append("%s: selected_ids da triagem não corresponde aos registros ativos; refaça triagem" % fam)
+                if vazio(tri.get("motivo")):
+                    erros.append("%s: triagem revisada sem motivo" % fam)
     for v in VARIAVEIS_SITE:
         if v in vistos:
             erros.append("%s: decision_id reservado para variável de projeto" % v)
@@ -734,6 +818,13 @@ def checar(g, fase=None, final=False):
         return out
 
     def exigir_triagem(fams=None, ids=None, rotulo=""):
+        if perfil == "enxuto":
+            relevantes = fams or (sorted({familia_de(pid) for pid in ids}) if ids else FAMILIAS)
+            for fam in relevantes:
+                arquivo = g / "decisoes" / (fam + ".json")
+                tri = ler_json(arquivo).get("triagem", {}) if arquivo.exists() else {}
+                if tri.get("status") != "revisada" or vazio(tri.get("motivo")):
+                    erros.append("%s: %s sem triagem compacta com motivo; use gwm triagem" % (rotulo, fam))
         p = pendentes(fams, ids)
         if p:
             erros.append("%s: %d decisões ainda pending: %s%s" % (
@@ -902,6 +993,10 @@ def checar_entrega(g, proj, decisoes, r, erros, avisos):
                 erros.append("%s: %s aplicável e não verificado (status %s) sem pendência real registrada" % (
                     r, e.get("decision_id"), e.get("status")))
     gates = ler_json(g / "gates.json")
+    ids_gates = [gt.get("id") for gt in gates.get("gates", [])]
+    esperados = {"G%02d" % i for i in range(1, 16)}
+    if len(ids_gates) != len(esperados) or set(ids_gates) != esperados:
+        erros.append("%s: gates deve conter exatamente G01 a G15, sem ausências ou duplicações" % r)
     for gt in gates.get("gates", []):
         st = gt.get("status")
         nome = "%s · %s" % (gt.get("id"), gt.get("nome"))
@@ -910,6 +1005,9 @@ def checar_entrega(g, proj, decisoes, r, erros, avisos):
         elif st == "passed":
             if vazio(gt.get("evidencia")) or gt.get("metodo") not in METODOS:
                 erros.append("%s: gate %s aprovado sem evidência e método" % (r, nome))
+            for ref in gt.get("evidencia") or []:
+                if not evidencia_local_existe(g, ref):
+                    erros.append("%s: gate %s com evidência local inexistente ou não é arquivo: %r" % (r, nome, ref))
         elif st == "not_applicable" and vazio(gt.get("observacao")):
             erros.append("%s: gate %s not_applicable sem motivo" % (r, nome))
         elif st == "failed" and vazio(gt.get("pendencias")):
@@ -942,7 +1040,11 @@ def varrer(pasta):
     pasta = Path(pasta)
     if not pasta.exists():
         return [("erro", "pasta pública inexistente: %s" % pasta)]
+    if pasta.name == ".gwm":
+        achados.append(("erro", "pasta interna .gwm usada como saída pública: %s" % pasta))
     for p in sorted(pasta.rglob("*")):
+        if p.name == ".gwm":
+            achados.append(("erro", "pasta interna .gwm no conteúdo público: %s" % p.relative_to(pasta)))
         if any(parte in IGNORAR for parte in p.parts) or not p.is_file() or p.suffix.lower() not in EXT_TEXTO:
             continue
         if p.stat().st_size > 3_000_000:
@@ -957,7 +1059,7 @@ def varrer(pasta):
             for rx, nivel, rotulo in ((MARCADORES_FORTES, "erro", "texto provisório"),
                                       (MARCADORES_FRACOS, "aviso", "possível texto provisório"),
                                       (MARCADORES_INTERNOS, "erro", "termo interno de trabalho"),
-                                      (ID_CATALOGO, "aviso", "ID do catálogo")):
+                                      (ID_CATALOGO, "erro", "ID do catálogo")):
                 for m in rx.finditer(l):
                     trecho = l[max(0, m.start() - 40): m.end() + 40].strip()
                     achados.append((nivel, "%s:%d %s %r em …%s…" % (rel, n, rotulo, m.group(0), trecho)))
@@ -1239,10 +1341,16 @@ def cmd_status(args):
     novo = args.novo
     if novo not in ("decided", "implemented", "verified", "blocked"):
         raise SystemExit("Use decided, implemented, verified ou blocked (para not_applicable use `na`).")
+    if novo == "verified" and (":" in args.decision_id or "," in args.decision_id):
+        raise SystemExit("verified aceita uma decisão por chamada, com evidência específica; seletores e lotes não comprovam cada item.")
     if novo == "verified" and (not args.evidencia or args.metodo not in METODOS):
         raise SystemExit("verified exige --evidencia e --metodo (%s)." % "|".join(METODOS))
+    if novo == "verified" and args.sem_arquivo:
+        raise SystemExit("verified exige arquivo local de evidência; --sem-arquivo não comprova verificação.")
     for x in args.evidencia or []:
-        caminho = re.sub(r":\d+(?:-\d+)?$", "", x)
+        if novo == "verified" and not evidencia_local_existe(g, x):
+            raise SystemExit("Evidência local não encontrada ou não é arquivo: %s" % x)
+        caminho = re.sub(r":\d+(?:-\d+)?$", "", x.split("#", 1)[0])
         if not (raiz(args) / caminho).exists() and not re.match(r"^[a-z]+://", x) and not args.sem_arquivo:
             raise SystemExit("Evidência não encontrada: %s (use --sem-arquivo para registrar teste descrito)" % x)
     alvos = selecionar(g, args.decision_id)
@@ -1378,6 +1486,10 @@ def cmd_gate(args):
         if gt["id"] == gid:
             if args.resultado == "passed" and (not args.evidencia or args.metodo not in METODOS):
                 raise SystemExit("Aprovar gate exige --evidencia e --metodo (%s)." % "|".join(METODOS))
+            if args.resultado == "passed":
+                for ref in args.evidencia:
+                    if not evidencia_local_existe(g, ref):
+                        raise SystemExit("Evidência local não encontrada ou não é arquivo: %s" % ref)
             if args.resultado in ("not_applicable",) and vazio(args.obs):
                 raise SystemExit("not_applicable exige --obs com o motivo.")
             if args.resultado == "failed" and vazio(args.pendencia):
@@ -1466,12 +1578,16 @@ def cmd_delegacao(args):
     cat = Catalogo()
     proj = ler_json(g / "projeto.json")
     ids = []
+    familias = []
+    perfil = perfil_projeto(proj)
+    ativos = carregar_decisoes(g)
     for f in (args.familias or "").split(","):
         f = f.strip().upper()
         if f:
             if f not in FAMILIAS:
                 raise SystemExit("Família desconhecida: %s" % f)
-            ids += cat.ids_familia(f)
+            familias.append(f)
+            ids += cat.ids_familia(f) if perfil == "completo" else [e["catalog_id"] for fam, _, e in ativos if fam == f]
     for x in (args.ids or "").split(","):
         x = x.strip().upper()
         if x:
@@ -1479,6 +1595,7 @@ def cmd_delegacao(args):
                 raise SystemExit("ID desconhecido: %s" % x)
             ids.append(x)
     ids = list(dict.fromkeys(ids))
+    familias = sorted(set(familias) | {familia_de(i) for i in ids})
     existentes = sorted((g / "delegacoes").glob("*.json"))
     n = len(existentes) + 1
     nome = "%02d-fase%s-%s.json" % (n, args.fase, args.papel.replace("gwm-", ""))
@@ -1489,10 +1606,11 @@ def cmd_delegacao(args):
             "project_revision": proj.get("revisao_contrato"),
             "phase": args.fase,
             "parameter_ids": ids,
+            "catalog_families": familias,
             "input_artifacts": [".gwm/projeto.json", ".gwm/secoes.json"] + [
-                ".gwm/decisoes/%s.json" % f for f in FAMILIAS],
+                ".gwm/decisoes/%s.json" % f for f in familias],
             "dependencies": [],
-            "allowed_decisions": sorted({cat.params[i]["familia"] if i in cat.params else "REV" for i in ids}),
+            "allowed_decisions": familias,
             "output_artifacts": [],
             "required_states": proj.get("viewports", []),
             "acceptance": [CONDICAO_FASE[args.fase]],
@@ -1514,6 +1632,7 @@ def cmd_painel(args):
     print("Projeto: %s · fase atual %s · contrato r%s" % (
         proj.get("contexto", {}).get("negocio_ou_produto") or raiz(args).name,
         proj.get("fase_atual"), proj.get("revisao_contrato")))
+    print("Perfil: %s · decisões registradas: %d (catálogo disponível: 568 + 75)" % (perfil_projeto(proj), len(decisoes)))
     print("\nFases: " + "  ".join("%s %s" % (f, proj["fases"][f]["status"]) for f in NOME_FASE))
     print("\n%-5s %4s %7s %7s %11s %8s %7s %5s" % ("fam", "total", "pending", "decided", "implemented",
                                                   "verified", "blocked", "n/a"))
@@ -1548,7 +1667,13 @@ def main(argv=None):
     s = sub.add_parser("verify", help="confere integridade e contagem dos catálogos")
     s.set_defaults(fn=cmd_verify)
     s = sub.add_parser("init", help="cria ou completa .gwm/ sem sobrescrever nada")
+    s.add_argument("--perfil", choices=PERFIS, help="novos projetos: enxuto (padrão); completo mantém 568 registros")
     s.set_defaults(fn=cmd_init)
+    s = sub.add_parser("triagem", help="perfil enxuto: motivo por família e IDs que precisam de decisão individual")
+    s.add_argument("familia", type=str.upper, choices=FAMILIAS)
+    s.add_argument("--ids", help="IDs separados por vírgulas; omita quando o contrato/artefato já resolve a família")
+    s.add_argument("--motivo", required=True)
+    s.set_defaults(fn=cmd_triagem)
     s = sub.add_parser("show", help="imprime trechos exatos do catálogo")
     s.add_argument("alvo", nargs="+")
     s.set_defaults(fn=cmd_show)
@@ -1577,7 +1702,7 @@ def main(argv=None):
     s.add_argument("decision_id")
     s.set_defaults(fn=cmd_impacto)
     s = sub.add_parser("delegacao", help="gera um delegation_contract em .gwm/delegacoes/")
-    s.add_argument("--papel", required=True, choices=["gwm-diretor-criativo", "gwm-construtor", "gwm-revisor"])
+    s.add_argument("--papel", required=True, choices=sorted("gwm-" + p.stem for p in (SKILL_DIR / "papeis").glob("*.md")))
     s.add_argument("--fase", required=True, choices=list(NOME_FASE))
     s.add_argument("--familias")
     s.add_argument("--ids")

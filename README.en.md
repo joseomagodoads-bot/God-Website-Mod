@@ -10,13 +10,13 @@
 
 **God Website Mod**, also called **God Website Mode**, helps AI coding agents create, rebuild and audit websites and landing pages. It guides content, visual design, implementation and browser verification through a shared decision record. The installation identifier remains `god-website-mode`.
 
-The skill includes **643 catalog parameters**, **three specialist agents** and a **six-phase workflow**. It is free under the [MIT license](LICENSE). Claude Code, Codex, model usage, hosting and other external services may have their own costs.
+The skill includes **643 catalog parameters**, **five available specialist roles** and a **six-phase workflow**. It is free under the [MIT license](LICENSE). Claude Code, Codex, model usage, hosting and other external services may have their own costs.
 
 ## What is included
 
 - **568 master parameters** across 17 families, covering context, content, typography, color, composition, components, responsiveness, motion, implementation and review.
-- **75 complementary parameters**: 35 mechanisms and 40 specializations, used when relevant to the project. Every master parameter receives a decision or a reason for being inapplicable; complementary mechanisms are selected as needed.
-- **One orchestrator and three specialist agents**, with definitions generated for Claude Code and Codex from the same source.
+- **75 complementary parameters**: 35 mechanisms and 40 specializations, used when relevant to the project. New projects use a lean profile with family triage and selected individual decisions; the complete profile retains all 568 individual records. Complementary mechanisms are selected as needed.
+- **One orchestrator and an adaptive specialist team**, with definitions generated for Claude Code and Codex from the same source.
 - **`gwm.py`**, a Python standard-library tool for catalog lookup, decision records, phase checks, review issues, contrast calculations and media checks.
 - **`capture.mjs`**, an optional Playwright tool for screenshots and browser checks, including overflow, broken assets, empty links and visible placeholder text.
 - **Original catalog files with SHA-256 checksums**, checked during installation and project setup.
@@ -27,7 +27,19 @@ Use it for a new business website, a landing page, a portfolio, a redesign or an
 
 The commands below install the package from the official repository's default branch, `main`.
 
-### Requirements
+### Lean workflow (1.1)
+
+`gwm init` defaults to `--perfil enxuto` for new projects. Use `gwm triagem TIP --ids TIP-006,TIP-009 --motivo "Loading and fallback need verification; other choices are in tokens"` to activate decisions. Family triage does not claim all parameters are verified. `--perfil completo` keeps the full audit; existing projects without a profile retain their original behavior.
+
+Six phases, two structural concepts, the rendered sample, generic-design diagnosis and all 15 quality gates remain. Simple sites use the orchestrator, builder and reviewer; optional `gwm-conteudo-midia` and `gwm-sistema-visual` split independent content/assets and visual-system work. Do not activate all roles by default.
+
+The capture script defaults to four full-page screenshots at 320, 390, 768 and 1440 pixels; section and fold captures are opt-in. It checks actual rendered `hidden` violations and invisible keyboard focus; application-specific purchase and panel lifecycle tests remain required. Portuguese prose such as “todo mês” no longer matches TODO markers.
+
+`node <skill>/scripts/brand.mjs` queries the author-supplied 100-font and 100-color registries with optional presets and freshly calculated contrast. These are suggestions, not verified licenses or mandatory palettes. Read [usage and provenance](skills/god-website-mode/references/brand/uso.md).
+
+No fixed speedup is claimed. Compare versions with the same task, model, resources, time budget and test coverage.
+
+## Requirements
 
 | Requirement | Purpose |
 | --- | --- |
@@ -58,7 +70,7 @@ cd God-Website-Mod
 ./install.sh
 ```
 
-The default installs the skill and all three agents for both runtimes in your user account. To select another scope, use one of these options instead:
+The default installs the skill and all five role definitions for both runtimes in your user account. To select another scope, use one of these options instead:
 
 | Command | Result |
 | --- | --- |

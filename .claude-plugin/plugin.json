@@ -1,8 +1,8 @@
 {
   "name": "god-website-mode",
   "displayName": "God Website Mod",
-  "version": "1.0.0",
-  "description": "Criação original de websites com o catálogo paramétrico God Website Mod (568 parâmetros mestres + 75 complementares): um orquestrador e três agentes (diretor criativo, construtor e revisor), contrato de decisões versionado e verificação no resultado renderizado.",
+  "version": "1.1.0",
+  "description": "Criação e auditoria de websites com o catálogo God Website Mod: seis fases, registro proporcional, equipe adaptável e verificação do resultado renderizado.",
   "author": {
     "name": "José Kawan",
     "url": "https://github.com/joseomagodoads-bot"
@@ -25,6 +25,8 @@
   "agents": [
     "./agents/gwm-diretor-criativo.md",
     "./agents/gwm-construtor.md",
-    "./agents/gwm-revisor.md"
+    "./agents/gwm-revisor.md",
+    "./agents/gwm-conteudo-midia.md",
+    "./agents/gwm-sistema-visual.md"
   ]
 }

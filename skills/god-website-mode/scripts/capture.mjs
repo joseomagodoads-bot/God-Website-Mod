@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 
 const AJUDA = `
 Uso:
@@ -20,10 +21,12 @@ Uso:
 Opções:
   --rotas "/,/sobre,/contato"     rotas a capturar (padrão: "/")
   --viewports "390x844,1440x900"  larguras x alturas (padrão: .gwm/projeto.json > viewports,
-                                   ou 390x844,768x1024,1440x900)
+                                   ou 320x720,390x844,768x1024,1440x900)
   --saida <pasta>                  destino (padrão: .gwm/evidencias/captura-<data>)
-  --secoes "<seletor CSS>"         regiões capturadas uma a uma
-                                   (padrão: "header, main > section, main > article, body > section, footer")
+  --secoes "<seletor CSS>"         captura extra de regiões; por padrão, só página completa
+  --dobra                          captura extra da primeira dobra
+  --teclado <N>                    percorre N Tabs e aponta foco oculto (padrão 25; 0 desativa)
+  --tema light|dark                emula o tema do sistema (padrão light)
   --reduced-motion                 emula prefers-reduced-motion: reduce (VAL-022)
   --bloquear-fontes                bloqueia arquivos de fonte para testar o fallback (VAL-009)
   --toque                          contexto com toque (hasTouch/isMobile) para larguras < 1024 (VAL-018)
@@ -36,8 +39,8 @@ Opções:
   --estrito                        termina com código 1 se encontrar qualquer problema
 `;
 
-function lerArgs(argv) {
-  const a = { rotas: '/', esperar: 400, navegador: 'chromium' };
+export function lerArgs(argv) {
+  const a = { rotas: '/', esperar: 400, navegador: 'chromium', teclado: 25, tema: 'light' };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     const prox = () => argv[++i];
@@ -58,10 +61,15 @@ function lerArgs(argv) {
       case '--canal': case '--channel': a.canal = prox(); break;
       case '--executavel': case '--executable': a.executavel = prox(); break;
       case '--sem-secoes': a.semSecoes = true; break;
+      case '--dobra': a.dobra = true; break;
+      case '--teclado': a.teclado = Number(prox()); break;
+      case '--tema': a.tema = prox(); break;
       case '--estrito': case '--strict': a.estrito = true; break;
       default: throw new Error(`Opção desconhecida: ${k}`);
     }
   }
+  if (!Number.isInteger(a.teclado) || a.teclado < 0 || a.teclado > 200) throw new Error('--teclado deve ser inteiro entre 0 e 200.');
+  if (!['light', 'dark'].includes(a.tema)) throw new Error('--tema deve ser light ou dark.');
   return a;
 }
 
@@ -108,19 +116,22 @@ function servirPasta(dir, spa) {
   return new Promise((ok) => servidor.listen(0, '127.0.0.1', () => ok(servidor)));
 }
 
-function viewportsPadrao() {
+export function viewportsPadrao() {
   try {
     const p = JSON.parse(fs.readFileSync(path.join(process.cwd(), '.gwm', 'projeto.json'), 'utf8'));
-    if (Array.isArray(p.viewports) && p.viewports.length) return p.viewports.join(',');
+    if (Array.isArray(p.viewports) && p.viewports.length) {
+      const valores = p.viewports.map(String);
+      return (valores.some((v) => /^320x/i.test(v)) ? valores : ['320x720', ...valores]).join(',');
+    }
   } catch (e) { /* sem contrato: usa a proposta interna da RSP-001 */ }
-  return '390x844,768x1024,1440x900';
+  return '320x720,390x844,768x1024,1440x900';
 }
 
 const nomeArq = (s) => s.replace(/^\/+|\/+$/g, '').replace(/[^\w.-]+/g, '-') || 'home';
 
 // Mesmos marcadores do gwm.py (texto provisório e termos internos visíveis ao visitante).
-const PROVISORIO = String.raw`lorem ipsum|\bTODO\b|\bFIXME\b|\bTBD\b|\bXXX\b|depois preenche|\[inserir|inserir aqui|texto aqui|your text here|placeholder text|texto provis[oó]rio`;
-const INTERNO = String.raw`decision_id|catalog_id|delegation_contract|\.gwm/|gwm-diretor|gwm-construtor|gwm-revisor|God Website Mod|hero premium|se[cç][aã]o de prova social|agente de copy|\b(?:CON|ART|NAR|COM|ORQ|TIP|COR|SUP|CTL|CPY|DEM|MID|CMP|RSP|MOT|ENG|VAL|REV)-\d{3}\b`;
+export const PROVISORIO = String.raw`lorem ipsum|(?:\bTODO\b(?=\s*(?:[:\[()\]]|$|<|[*/]))|(?://|/\*|<!--)\s*TODO\b)|\bFIXME\b|\bTBD\b|\bXXX\b|depois preenche|\[inserir|inserir aqui|texto aqui|your text here|placeholder text|texto provis[oó]rio`;
+const INTERNO = String.raw`decision_id|catalog_id|delegation_contract|\.gwm/|gwm-diretor|gwm-construtor|gwm-revisor|gwm-conteudo-midia|gwm-sistema-visual|God Website Mod|hero premium|se[cç][aã]o de prova social|agente de copy|\b(?:CON|ART|NAR|COM|ORQ|TIP|COR|SUP|CTL|CPY|DEM|MID|CMP|RSP|MOT|ENG|VAL|REV)-\d{3}\b`;
 
 async function rolarAteOFim(page) {
   await page.evaluate(async () => {
@@ -143,7 +154,7 @@ async function esperarImagens(page, limiteMs = 6000) {
     .catch(() => {});
 }
 
-async function inspecionar(page, seletorSecoes) {
+export async function inspecionar(page, seletorSecoes = "header, main > section, footer") {
   return page.evaluate(({ seletorSecoes, PROVISORIO, INTERNO }) => {
     const vw = document.documentElement.clientWidth;
     const descrever = (el) => {
@@ -155,8 +166,15 @@ async function inspecionar(page, seletorSecoes) {
     const visivel = (el) => {
       const st = getComputedStyle(el);
       const r = el.getBoundingClientRect();
-      return st.display !== 'none' && st.visibility !== 'hidden' && r.width > 0 && r.height > 0;
+      if (st.display === 'none' || ['hidden', 'collapse'].includes(st.visibility) || r.width <= 0 || r.height <= 0) return false;
+      for (let p = el; p; p = p.parentElement) {
+        if (Number(getComputedStyle(p).opacity) === 0 || getComputedStyle(p).contentVisibility === 'hidden') return false;
+      }
+      return true;
     };
+    // O atributo não é prova: CSS display:flex/grid pode anular [hidden].
+    const ocultosVisiveis = Array.from(document.querySelectorAll('[hidden]:not([hidden="until-found"])'))
+      .filter(visivel).map(descrever);
     const fora = [];
     for (const el of document.body.querySelectorAll('*')) {
       if (fora.length >= 15) break;
@@ -221,10 +239,52 @@ async function inspecionar(page, seletorSecoes) {
       links_vazios: linksVazios, ancoras_quebradas: ancorasQuebradas, controles_sem_nome: semNome,
       fontes_declaradas: fontes, familias_em_uso: familias,
       texto_provisorio: achar(PROVISORIO), termos_internos: achar(INTERNO),
+      ocultos_visiveis: ocultosVisiveis,
       titulos, secoes, h1: document.querySelectorAll('h1').length,
       lang: document.documentElement.getAttribute('lang'), titulo_pagina: document.title,
     };
   }, { seletorSecoes, PROVISORIO, INTERNO });
+}
+
+// Amostragem por Tab, sem cliques ou submissões. Não prova ciclo de foco de um painel.
+export async function inspecionarTeclado(page, passos = 25) {
+  const problemas = [];
+  for (let n = 1; n <= passos; n++) {
+    await page.keyboard.press('Tab');
+    const erro = await page.evaluate(() => {
+      const el = document.activeElement;
+      if (!el || el === document.body || el === document.documentElement) return null;
+      const motivos = [];
+      if (el.closest('[aria-hidden="true"], [inert], [hidden]:not([hidden="until-found"])')) motivos.push('camada marcada como oculta ou inerte');
+      const r = el.getBoundingClientRect();
+      const st = getComputedStyle(el);
+      if (r.width <= 0 || r.height <= 0 || st.display === 'none' || ['hidden', 'collapse'].includes(st.visibility)) motivos.push('sem caixa visível');
+      for (let p = el; p; p = p.parentElement) {
+        if (Number(getComputedStyle(p).opacity) === 0 || getComputedStyle(p).contentVisibility === 'hidden') { motivos.push('ancestral invisível'); break; }
+      }
+      if (r.right <= 0 || r.left >= innerWidth || r.bottom <= 0 || r.top >= innerHeight) motivos.push('fora da tela após Tab');
+      return motivos.length ? { elemento: el.tagName.toLowerCase() + (el.id ? '#' + el.id : ''), motivos } : null;
+    });
+    if (erro) problemas.push({ passo: n, ...erro });
+  }
+  return { executado: passos > 0, passos, problemas };
+}
+
+// Para os testes específicos do site: aguarda o estado renderizado, não o atributo.
+// Ex.: await assertRenderedHidden(page.locator('#rodape-sacola')) após concluir o pedido.
+export async function assertRenderedHidden(locator, timeout = 3000) {
+  await locator.waitFor({ state: 'hidden', timeout });
+}
+
+// Seletores CSS reais do projeto. A espera cobre transições; não mova o foco no teste.
+// Ex.: await assertLayerFocus(page, { opener: '#abrir', panel: '#painel', initialFocus: '#fechar' });
+export async function assertLayerFocus(page, { opener, panel, initialFocus, timeout = 3000 }) {
+  await page.locator(opener).click();
+  await page.locator(panel).waitFor({ state: 'visible', timeout });
+  await page.waitForFunction((s) => document.activeElement === document.querySelector(s), initialFocus, { timeout });
+  await page.keyboard.press('Escape');
+  await assertRenderedHidden(page.locator(panel), timeout);
+  await page.waitForFunction((s) => document.activeElement === document.querySelector(s), opener, { timeout });
 }
 
 async function main() {
@@ -276,7 +336,8 @@ async function main() {
       data: new Date().toISOString(), url_base: args.url || `(pasta servida) ${path.resolve(args.dir)}`,
       viewports: viewports.map((v) => `${v.width}x${v.height}`), escala: 1,
       reduced_motion: !!args.reduced, fontes_bloqueadas: !!args.semFontes, toque: !!args.toque,
-      espera_extra_ms: args.esperar,
+      espera_extra_ms: args.esperar, tema: args.tema, tabs_por_rota: args.teclado,
+      limites: 'Capturas e Tab não verificam totais, envio, foco ao abrir/fechar nem fluxo de compra. Execute testes específicos.',
     },
     resultados: [],
   };
@@ -285,7 +346,7 @@ async function main() {
     const toque = !!args.toque && vp.width < 1024;
     const contexto = await navegador.newContext({
       viewport: vp, deviceScaleFactor: 1, reducedMotion: args.reduced ? 'reduce' : 'no-preference',
-      hasTouch: toque, isMobile: toque && args.navegador === 'chromium',
+      colorScheme: args.tema, hasTouch: toque, isMobile: toque && args.navegador === 'chromium',
     });
     if (args.semFontes) {
       await contexto.route('**/*', (r) => (r.request().resourceType() === 'font' ? r.abort() : r.continue()));
@@ -325,10 +386,12 @@ async function main() {
       const completa = path.join(saida, `${prefixo}-completa.png`);
       await page.screenshot({ path: completa, fullPage: true, animations: 'allow' });
       capturas.push(path.relative(process.cwd(), completa));
-      const dobra = path.join(saida, `${prefixo}-dobra.png`);
-      await page.screenshot({ path: dobra, fullPage: false });
-      capturas.push(path.relative(process.cwd(), dobra));
-      if (!args.semSecoes) {
+      if (args.dobra) {
+        const dobra = path.join(saida, `${prefixo}-dobra.png`);
+        await page.screenshot({ path: dobra, fullPage: false });
+        capturas.push(path.relative(process.cwd(), dobra));
+      }
+      if (args.secoes && !args.semSecoes) {
         const els = await page.$$(seletor);
         let n = 0;
         for (const el of els) {
@@ -343,8 +406,9 @@ async function main() {
           } catch (e) { /* elemento fora de cena ou removido: registrado pela ausência */ }
         }
       }
+      const teclado = await inspecionarTeclado(page, args.teclado);
       relatorio.resultados.push({
-        rota, url, status_http: status, viewport: `${vp.width}x${vp.height}`, tempo_ate_captura_ms: Date.now() - inicio,
+        teclado, rota, url, status_http: status, viewport: `${vp.width}x${vp.height}`, tempo_ate_captura_ms: Date.now() - inicio,
         capturas, console_erros: consoleErros, falhas_rede: falhasRede, html_servido_como_midia: htmlComoMidia, ...dados,
       });
       await page.close();
@@ -372,6 +436,8 @@ async function main() {
       ['controles sem nome', r.controles_sem_nome.length], ['imagens sem alt', r.imagens_sem_alt.length],
       ['texto provisório visível', r.texto_provisorio.length], ['termos internos visíveis', r.termos_internos.length],
       ['h1 ≠ 1', r.h1 === 1 ? 0 : 1],
+      ['elementos hidden visíveis', r.ocultos_visiveis.length],
+      ['foco oculto no Tab', r.teclado.problemas.length],
     ];
     const ruins = itens.filter(([, n]) => n);
     problemas += ruins.length;
@@ -385,4 +451,6 @@ async function main() {
   process.exit(args.estrito && problemas ? 1 : 0);
 }
 
-main().catch((e) => { console.error(e.stack || String(e)); process.exit(1); });
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  main().catch((e) => { console.error(e.stack || String(e)); process.exit(1); });
+}
